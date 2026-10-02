@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://brye8mm350lar"
+path="res://.godot/imported/list.obj-cd7e82a5be6ee03dad78e3f6342e0fbf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/list.obj-cd7e82a5be6ee03dad78e3f6342e0fbf.mesh"]
+
+source_file="res://assets/models/list.obj"
+dest_files=["res://.godot/imported/list.obj-cd7e82a5be6ee03dad78e3f6342e0fbf.mesh", "res://.godot/imported/list.obj-cd7e82a5be6ee03dad78e3f6342e0fbf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

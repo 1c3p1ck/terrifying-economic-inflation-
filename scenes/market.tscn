@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://dswl303q4iyd4"]
+
+[ext_resource type="Texture2D" uid="uid://d3py4x4m53ugm" path="res://assets/textures/Floor2.png" id="1_iks0y"]
+[ext_resource type="Script" uid="uid://befj831as0a0t" path="res://scripts/market.gd" id="1_k70a0"]
+[ext_resource type="PackedScene" uid="uid://uypytpn4ijq7" path="res://scenes/player.tscn" id="2_k70a0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl13t"]
+albedo_texture = ExtResource("1_iks0y")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_iyx0m"]
+size = Vector2(40, 40)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bl13t"]
+points = PackedVector3Array(-20, 0, -20, -20, 0, 20, 20, 0, -20, 20, 0, 20)
+
+[node name="Market" type="Node3D"]
+script = ExtResource("1_k70a0")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("StandardMaterial3D_bl13t")
+mesh = SubResource("PlaneMesh_iyx0m")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("ConvexPolygonShape3D_bl13t")
+
+[node name="Player" parent="." instance=ExtResource("2_k70a0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 3, 0)
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+volume_db = -15.0
+bus = &"BGM"

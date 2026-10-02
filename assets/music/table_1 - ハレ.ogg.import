@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqmvmycp1f2qi"
+path="res://.godot/imported/table_1 - ハレ.ogg-6ed8ab2351d59d844f45cf746d6e0db7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/table_1 - ハレ.ogg"
+dest_files=["res://.godot/imported/table_1 - ハレ.ogg-6ed8ab2351d59d844f45cf746d6e0db7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://l7qt27lcsfyp"
+path="res://.godot/imported/Sound Of Incense - BGM_-_159_-_Air_Conditioner.ogg-732cab5d8c9b9f5e1355206e57f55de8.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/Sound Of Incense - BGM_-_159_-_Air_Conditioner.ogg"
+dest_files=["res://.godot/imported/Sound Of Incense - BGM_-_159_-_Air_Conditioner.ogg-732cab5d8c9b9f5e1355206e57f55de8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

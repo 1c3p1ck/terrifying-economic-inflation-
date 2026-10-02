@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbq0yb6eelqh5"]
+
+[ext_resource type="Script" uid="uid://cycgf0k1hs3ew" path="res://scripts/menu_item.gd" id="1_mbn2d"]
+[ext_resource type="FontFile" uid="uid://bkn83wu2sru1e" path="res://assets/HachiMaruPop-Regular.ttf" id="2_34sh5"]
+
+[node name="MenuItem" type="Area3D" groups=["menu_items"]]
+script = ExtResource("1_mbn2d")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 1.4571659e-16, 6.5192536e-09, 0, 1, -2.2351728e-08, -6.5192536e-09, 2.2351728e-08, 1, 0, 0, -0.08)
+pixel_size = 0.001
+billboard = 1
+double_sided = false
+text = "TEXT"
+font = ExtResource("2_34sh5")
+font_size = 40
+outline_size = 2

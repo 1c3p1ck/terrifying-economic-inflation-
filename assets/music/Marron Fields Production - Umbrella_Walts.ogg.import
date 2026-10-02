@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dt7stx21rj8u2"
+path="res://.godot/imported/Marron Fields Production - Umbrella_Walts.ogg-0531c6579bd59cd120e29d7bca08bf3a.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/Marron Fields Production - Umbrella_Walts.ogg"
+dest_files=["res://.godot/imported/Marron Fields Production - Umbrella_Walts.ogg-0531c6579bd59cd120e29d7bca08bf3a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

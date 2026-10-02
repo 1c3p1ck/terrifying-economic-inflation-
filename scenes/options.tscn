@@ -1,0 +1,105 @@
+[gd_scene load_steps=3 format=3 uid="uid://7gv451nrsn77"]
+
+[ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="1_c2u1v"]
+[ext_resource type="Script" uid="uid://tj6lhy5ltao" path="res://scripts/options.gd" id="1_yjkok"]
+
+[node name="Options" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yjkok")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Help" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "HELP"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="BGMRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BGMRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "BGM"
+
+[node name="BGMSlider" type="HSlider" parent="VBoxContainer/BGMRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 20.0
+step = 0.5
+value = 15.0
+
+[node name="SFXRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/SFXRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="VBoxContainer/SFXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 75.0
+
+[node name="Ambience" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Ambience"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "Ambience"
+
+[node name="AmbSlider" type="HSlider" parent="VBoxContainer/Ambience"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 75.0
+
+[node name="SensitivityRow" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/SensitivityRow"]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "Mouse
+Sensitivity"
+
+[node name="MSSlider" type="HSlider" parent="VBoxContainer/SensitivityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+value = 20.0
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Return" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(64, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_c2u1v")
+text = "RETURN"
+
+[connection signal="value_changed" from="VBoxContainer/BGMRow/BGMSlider" to="." method="_on_bgm_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/SFXRow/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Ambience/AmbSlider" to="." method="_on_amb_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/SensitivityRow/MSSlider" to="." method="_on_ms_slider_value_changed"]
