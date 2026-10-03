@@ -55,3 +55,37 @@ func play_next_song() -> void:
 
 func _on_music_finished() -> void:
 	play_next_song()
+
+
+func _on_return_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
+	$CanvasLayer/Options.hide()
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_help_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
+	$CanvasLayer/Options.hide()
+	$CanvasLayer/HelpPanel.show()
+
+
+func _on_back_button_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
+	$CanvasLayer/HelpPanel.hide()
+	$CanvasLayer/Options.show()
+
+
+func _on_to_main_menu_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	return

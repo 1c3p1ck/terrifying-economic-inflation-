@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8pgb8euda2ns"]
+
+[ext_resource type="Script" uid="uid://dvax71o6riaik" path="res://scripts/interaction_area.gd" id="1_40t11"]
+
+[node name="InteractionArea" type="Area3D"]
+script = ExtResource("1_40t11")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

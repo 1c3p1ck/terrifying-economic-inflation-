@@ -284,6 +284,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]

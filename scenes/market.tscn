@@ -1,8 +1,17 @@
-[gd_scene load_steps=7 format=3 uid="uid://dswl303q4iyd4"]
+[gd_scene load_steps=16 format=3 uid="uid://dswl303q4iyd4"]
 
 [ext_resource type="Texture2D" uid="uid://d3py4x4m53ugm" path="res://assets/textures/Floor2.png" id="1_iks0y"]
 [ext_resource type="Script" uid="uid://befj831as0a0t" path="res://scripts/market.gd" id="1_k70a0"]
 [ext_resource type="PackedScene" uid="uid://uypytpn4ijq7" path="res://scenes/player.tscn" id="2_k70a0"]
+[ext_resource type="PackedScene" uid="uid://cw6ktu7j2bkeb" path="res://assets/models/Male_Casual.fbx" id="4_7bpo7"]
+[ext_resource type="PackedScene" uid="uid://7gv451nrsn77" path="res://scenes/options.tscn" id="5_d6tgm"]
+[ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="6_co8of"]
+[ext_resource type="PackedScene" uid="uid://djwagd8l03163" path="res://scenes/help_panel.tscn" id="6_ygeob"]
+[ext_resource type="Script" uid="uid://bq6vav7umdvo5" path="res://scripts/meat_grinder.gd" id="8_ennqm"]
+[ext_resource type="PackedScene" uid="uid://b8pgb8euda2ns" path="res://scenes/interaction_area.tscn" id="9_hvm52"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7bpo7"]
+size = Vector3(0.02, 0.02, 0.04)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl13t"]
 albedo_texture = ExtResource("1_iks0y")
@@ -14,8 +23,22 @@ size = Vector2(40, 40)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bl13t"]
 points = PackedVector3Array(-20, 0, -20, -20, 0, 20, 20, 0, -20, 20, 0, 20)
 
+[sub_resource type="BoxMesh" id="BoxMesh_hvm52"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hvm52"]
+
 [node name="Market" type="Node3D"]
 script = ExtResource("1_k70a0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(22.57349, -25.425133, -3.0309122e-06, 0, -4.053116e-06, 33.999996, -25.425135, -22.573488, -2.6909697e-06, -11.492966, 0, 8.21271)
+
+[node name="Male_Casual" parent="StaticBody3D" instance=ExtResource("4_7bpo7")]
+transform = Transform3D(0.01, 0, 0, 0, -1.1920931e-09, -0.010000002, 0, 0.010000002, -1.1920931e-09, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 1, -7.1054274e-15, 3.5527137e-15, -7.1054274e-15, 1, 0, 0, 0.020388035)
+shape = SubResource("BoxShape3D_7bpo7")
 
 [node name="Floor" type="StaticBody3D" parent="."]
 
@@ -33,6 +56,81 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 3, 0)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Options" parent="CanvasLayer" instance=ExtResource("5_d6tgm")]
+process_mode = 2
+visible = false
+offset_left = 512.0
+offset_top = 138.0
+offset_right = 768.0
+offset_bottom = 361.0
+
+[node name="Control" type="Control" parent="CanvasLayer/Options/VBoxContainer" index="8"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="CanvasLayer/Options/VBoxContainer" index="9"]
+layout_mode = 2
+
+[node name="ToMainMenu" type="Button" parent="CanvasLayer/Options/VBoxContainer" index="10"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_co8of")
+text = "Main Menu"
+
+[node name="HelpPanel" parent="CanvasLayer" instance=ExtResource("6_ygeob")]
+process_mode = 2
+visible = false
+offset_left = 400.0
+offset_top = 40.0
+offset_right = 880.0
+offset_bottom = 680.0
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="InteractionLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -104.0
+offset_right = 20.0
+offset_bottom = -81.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
 [node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 volume_db = -15.0
 bus = &"BGM"
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1760235, 0.59174204, -7.6837726)
+mesh = SubResource("BoxMesh_hvm52")
+script = ExtResource("8_ennqm")
+
+[node name="InteractionArea" parent="MeshInstance3D" node_paths=PackedStringArray("target") instance=ExtResource("9_hvm52")]
+interaction_text = "Shove your hand!"
+target = NodePath("..")
+
+[node name="CollisionShape3D" parent="MeshInstance3D/InteractionArea" index="0"]
+shape = SubResource("BoxShape3D_hvm52")
+
+[connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Help" to="." method="_on_help_pressed"]
+[connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/ToMainMenu" to="." method="_on_to_main_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/HelpPanel/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+
+[editable path="StaticBody3D/Male_Casual"]
+[editable path="CanvasLayer/Options"]
+[editable path="CanvasLayer/HelpPanel"]
+[editable path="MeshInstance3D/InteractionArea"]

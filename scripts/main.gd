@@ -114,6 +114,9 @@ func open_options():
 
 
 func _on_yes_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
 	if selected_menu_item == null:
 		return
 
@@ -127,8 +130,9 @@ func _on_yes_pressed() -> void:
 			generate_shopping_list()
 
 		"Exit":
-			#gunshot SFX
-			#await
+			#$SoundEffect.stream = load("res://assets/sounds/realistic-gun-fire-100696.wav")
+			#$SoundEffect.play()
+			#await get_tree().create_timer(0.3).timeout
 			get_tree().quit()
 			return
 
@@ -137,6 +141,9 @@ func _on_yes_pressed() -> void:
 
 
 func _on_no_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
 	confirmation.hide()
 	close_menu_ui()
 
@@ -149,6 +156,9 @@ func _on_no_pressed() -> void:
 
 
 func _on_return_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
 	options_panel.hide()
 	close_menu_ui()
 
@@ -163,11 +173,17 @@ func close_menu_ui():
 
 
 func _on_help_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
 	options_panel.hide()
 	help_panel.show()
 
 
 func _on_back_button_pressed() -> void:
+	$SoundEffect.stream = load("res://assets/sounds/click.wav")
+	$SoundEffect.play()
+	
 	help_panel.hide()
 	options_panel.show()
 
