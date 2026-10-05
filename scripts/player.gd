@@ -3,7 +3,7 @@ extends CharacterBody3D
 @export_category("Movement")
 @export var walk_speed := 2.7
 @export var run_speed := 6.0
-@export var time_to_run := 2.0
+@export var time_to_run := 1.5
 @export var acceleration := 10.0
 @export var deceleration := 12.0
 
@@ -21,15 +21,20 @@ var current_animation := ""
 
 @export_category("Health")
 @export var max_health := 100.0
-@export var health_regen_per_second := 2.0
+@export var health_regen_per_second := 0.75
 @export var minimum_speed_multiplier := 0.4
 
-var health := 100.0
+var health :float = 100.0
 
 @onready var health_bar: ProgressBar = $"../CanvasLayer/HealthBar"
+@onready var money_label: Label = $"../CanvasLayer/MoneyLabel"
 
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var interaction_label: Label = $"../CanvasLayer/InteractionLabel"
+@onready var blood_overlay: TextureRect = $"../CanvasLayer/BloodOverlay"
+
+var current_interactable = null
+var movement_locked :bool = false
 
 
 func _ready():
@@ -40,6 +45,8 @@ func _ready():
 	health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = health
+	
+	update_money_label()
 
 
 func _physics_process(delta):
@@ -55,7 +62,7 @@ func _physics_process(delta):
 
 
 func _unhandled_input(event):
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and not movement_locked:
 		# Left / right
 		rotate_y(-event.relative.x * mouse_sensitivity)
 
@@ -74,11 +81,16 @@ func _unhandled_input(event):
 
 	#if event.is_action_pressed("interact"):
 		#try_interact()
+	#if event.is_action_pressed("interact"):
+		#start_interaction()
+#
+	#if event.is_action_released("interact"):
+		#stop_interaction()
 	if event.is_action_pressed("interact"):
-		start_interaction()
+		handle_interaction_pressed()
 
 	if event.is_action_released("interact"):
-		stop_interaction()
+		handle_interaction_released()
 
 
 func regenerate_health(delta: float) -> void:
@@ -87,6 +99,8 @@ func regenerate_health(delta: float) -> void:
 		health = min(health, max_health)
 
 		health_bar.value = health
+		
+		update_blood_overlay()
 
 
 func take_damage(amount: float) -> void:
@@ -94,6 +108,7 @@ func take_damage(amount: float) -> void:
 	health = max(health, 1.0)
 
 	health_bar.value = health
+	update_blood_overlay()
 
 
 func get_health_speed_multiplier() -> float:
@@ -104,6 +119,19 @@ func get_health_speed_multiplier() -> float:
 		1.0,
 		health_ratio
 	)
+
+
+#func show_blood_effect() -> void:
+	#blood_overlay.modulate.a = 1.0
+#
+#
+#func hide_blood_effect() -> void:
+	#blood_overlay.modulate.a = 0.0
+
+
+func update_blood_overlay() -> void:
+	var missing_health_ratio := 1.0 - (health / max_health)
+	blood_overlay.modulate.a = missing_health_ratio
 
 
 func handle_gravity(delta):
@@ -119,6 +147,27 @@ func try_interact() -> void:
 
 	if object.has_method("interact"):
 		object.interact(self)
+
+
+func start_interaction() -> void:
+	if not interaction_ray.is_colliding():
+		return
+
+	var object = interaction_ray.get_collider()
+
+	if object.has_method("start_interact"):
+		current_interactable = object
+		object.start_interact(self)
+
+
+func stop_interaction() -> void:
+	if current_interactable == null:
+		return
+
+	if current_interactable.has_method("stop_interact"):
+		current_interactable.stop_interact(self)
+
+	current_interactable = null
 
 
 func update_interaction() -> void:
@@ -138,7 +187,37 @@ func update_interaction() -> void:
 			interaction_label.text = "[E] Interact"
 
 
+func handle_interaction_pressed() -> void:
+	if not interaction_ray.is_colliding():
+		return
+
+	var object = interaction_ray.get_collider()
+
+	if not object.has_method("interact"):
+		return
+
+	if object.hold_interaction:
+		current_interactable = object
+		object.start_interact(self)
+	else:
+		object.interact(self)
+
+
+func handle_interaction_released() -> void:
+	if current_interactable == null:
+		return
+
+	current_interactable.stop_interact(self)
+	current_interactable = null
+
+
 func handle_movement(delta):
+	if movement_locked:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_time = 0.0
+		return
+	
 	var input_dir := Input.get_vector(
 		"move_left",
 		"move_right",
@@ -223,3 +302,17 @@ func play_animation(animation_name: String):
 
 	current_animation = animation_name
 	animation_player.play(animation_name)
+
+
+func add_money(amount: float) -> void:
+	GameState.money += amount
+	print("Money: ", GameState.money)
+	update_money_label()
+
+
+func update_money_label() -> void:
+	money_label.text = "ω%.2f" % GameState.money
+
+
+#func set_blood_intensity(value: float) -> void:
+	#blood_overlay.modulate.a = clamp(value, 0.0, 1.0)

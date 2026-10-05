@@ -6,13 +6,32 @@ var playlist: Array[AudioStream] = []
 var current_track :int = 0
 
 
+@onready var player = $Player
+@onready var countdown_label: Label = $CanvasLayer/CountdownLabel
+@onready var time_label: Label = $CanvasLayer/TimeLabel
+
+var run_time :float = 0.0
+var timer_running :bool = false
+
+
 func _ready() -> void:
+	player.movement_locked = true
+	time_label.text = "00:00"
+
+	start_countdown()
+	
 	load_music_folder("res://assets/music/")
 	playlist.shuffle()
 
 	music_player.finished.connect(_on_music_finished)
 
 	play_next_song()
+
+
+func _process(delta: float) -> void:
+	if timer_running:
+		run_time += delta
+		update_time_label()
 
 
 func load_music_folder(folder_path: String) -> void:
@@ -55,6 +74,31 @@ func play_next_song() -> void:
 
 func _on_music_finished() -> void:
 	play_next_song()
+
+
+func start_countdown() -> void:
+	countdown_label.show()
+
+	for number in [3, 2, 1]:
+		countdown_label.text = str(number)
+		await get_tree().create_timer(1.0).timeout
+
+	countdown_label.text = "GO!"
+
+	player.movement_locked = false
+
+	await get_tree().create_timer(0.5).timeout
+	
+	timer_running = true
+
+	countdown_label.hide()
+
+
+func update_time_label() -> void:
+	var minutes := int(run_time) / 60
+	var seconds := int(run_time) % 60
+
+	time_label.text = "%02d:%02d" % [minutes, seconds]
 
 
 func _on_return_pressed() -> void:

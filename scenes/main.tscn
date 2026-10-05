@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cbq0yb6eelqh5" path="res://scenes/menu_item.tscn" id="14_jkv2x"]
 [ext_resource type="FontFile" uid="uid://bkn83wu2sru1e" path="res://assets/HachiMaruPop-Regular.ttf" id="15_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://c7sebr4jjauwl" path="res://assets/textures/pistoli3.png" id="15_muem4"]
-[ext_resource type="ArrayMesh" uid="uid://dby3yuww4u30u" path="res://assets/models/357.obj" id="16_dp3eg"]
+[ext_resource type="ArrayMesh" uid="uid://dby3yuww4u30u" path="res://assets/models/pistol.obj" id="16_dp3eg"]
 [ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="17_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://cw6ktu7j2bkeb" path="res://assets/models/Male_Casual.fbx" id="17_muem4"]
 [ext_resource type="PackedScene" uid="uid://7gv451nrsn77" path="res://scenes/options.tscn" id="18_0ld40"]
@@ -137,7 +137,7 @@ shape = SubResource("CylinderShape3D_trceg")
 [node name="ShoppingList" parent="." instance=ExtResource("14_jkv2x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47141865, 0.7872293, -0.4076603)
 item_name = "List"
-label_text = "shopping list"
+label_text = "Shopping List"
 
 [node name="Model" parent="ShoppingList" index="0"]
 material_override = SubResource("StandardMaterial3D_jbj1t")

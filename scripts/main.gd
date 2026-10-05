@@ -60,6 +60,7 @@ func generate_shopping_list():
 	print(shopping_list)
 	print("Products total price = ", budget)
 	budget *= randi_range(12, 17) / 10.0
+	GameState.money = budget
 	print("Budget = ", budget)
 	$CashLabel2.text = "ω%.2f" % budget
 
