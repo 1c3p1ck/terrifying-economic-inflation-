@@ -1,9 +1,87 @@
-[gd_scene format=3 uid="uid://djwagd8l03163"]
+[gd_scene load_steps=11 format=3 uid="uid://djwagd8l03163"]
+
+[ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="1_h2jmy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh8e"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.37254903)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 0.39215687)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdojy"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 6
+border_width_top = 4
+border_width_right = 6
+border_width_bottom = 4
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a5ou"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yjkok"]
+color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yjkok"]
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2jmy"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0phst"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 1)
+
+[sub_resource type="Theme" id="Theme_7a5ou"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("1_h2jmy")
+Button/styles/disabled = SubResource("StyleBoxFlat_qqh8e")
+Button/styles/focus = SubResource("StyleBoxFlat_qdojy")
+Button/styles/hover = SubResource("StyleBoxFlat_qdojy")
+Button/styles/normal = SubResource("StyleBoxFlat_7a5ou")
+Button/styles/pressed = SubResource("StyleBoxFlat_qdojy")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
+
+[sub_resource type="Theme" id="Theme_h2jmy"]
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
 
 [node name="HelpPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(480, 640)
 offset_right = 40.0
 offset_bottom = 40.0
+theme = SubResource("Theme_7a5ou")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -35,6 +113,7 @@ size_flags_vertical = 3
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 text = "HOW TO PLAY
 
@@ -50,6 +129,7 @@ stretch_mode = 5
 [node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "Prices increase over time.
 Move quickly and choose carefully."
 fit_content = true
@@ -63,6 +143,7 @@ stretch_mode = 5
 [node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "If you run out of money...
 You can sacrifice health for cash.
 "
@@ -72,4 +153,5 @@ fit_content = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-text = "Return"
+theme = SubResource("Theme_h2jmy")
+text = "RETURN"

@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcr8nkgc2b3nx"]
+
+[ext_resource type="ArrayMesh" uid="uid://10bmo8hurw0u" path="res://assets/models/shelf_half.obj" id="1_s0sg4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s0sg4"]
+size = Vector3(1.8, 1, 0.7)
+
+[node name="SnackSect" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="ShelfHalf" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4108988, -1.1920929e-07, -0.025950909)
+mesh = ExtResource("1_s0sg4")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.359, 0.5, -0.37)
+shape = SubResource("BoxShape3D_s0sg4")

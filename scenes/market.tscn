@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=4 uid="uid://dswl303q4iyd4"]
+[gd_scene load_steps=58 format=4 uid="uid://dswl303q4iyd4"]
 
 [ext_resource type="Texture2D" uid="uid://d3py4x4m53ugm" path="res://assets/textures/Floor2.png" id="1_iks0y"]
 [ext_resource type="Script" uid="uid://befj831as0a0t" path="res://scripts/market.gd" id="1_k70a0"]
@@ -17,6 +17,10 @@
 [ext_resource type="PackedScene" uid="uid://bk6wa7kn0jqwu" path="res://assets/models/Freezer.glb" id="14_4okcq"]
 [ext_resource type="PackedScene" uid="uid://drxdmb1cadaip" path="res://assets/models/Door.glb" id="15_8yfkx"]
 [ext_resource type="PackedScene" uid="uid://dxdfdr8t3705h" path="res://assets/models/Glass.glb" id="16_x73q4"]
+[ext_resource type="Texture2D" uid="uid://b30ktc41ny6oc" path="res://assets/textures/vlcsnap-2022-10-11-13h26m55s447.jpg" id="19_8bj48"]
+[ext_resource type="ArrayMesh" uid="uid://caxip2wpn4dit" path="res://assets/models/shelf.obj" id="19_q8ffd"]
+[ext_resource type="PackedScene" uid="uid://blqohdb1hml4q" path="res://scenes/sodas_sect.tscn" id="20_w6idw"]
+[ext_resource type="PackedScene" uid="uid://b8iaa2ba3euhf" path="res://scenes/clean_sect.tscn" id="21_w6idw"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1syoy"]
 size = Vector2(40, 40)
@@ -55,8 +59,112 @@ size = Vector2(30, 2.5)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w6idw"]
 points = PackedVector3Array(14.999998, 1.25, 0, 14.999998, -1.25, 0, -15, 1.25, 0, -15, -1.25, 0)
 
+[sub_resource type="QuadMesh" id="QuadMesh_q8ffd"]
+lightmap_size_hint = Vector2i(32, 27)
+flip_faces = true
+add_uv2 = true
+size = Vector2(6, 5)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7bpo7"]
 size = Vector3(0.02, 0.02, 0.04)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh8e"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.37254903)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 0.39215687)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdojy"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 6
+border_width_top = 4
+border_width_right = 6
+border_width_bottom = 4
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a5ou"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yjkok"]
+color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yjkok"]
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2jmy"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0phst"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 1)
+
+[sub_resource type="Theme" id="Theme_yb6qj"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("6_co8of")
+Button/styles/disabled = SubResource("StyleBoxFlat_qqh8e")
+Button/styles/focus = SubResource("StyleBoxFlat_qdojy")
+Button/styles/hover = SubResource("StyleBoxFlat_qdojy")
+Button/styles/normal = SubResource("StyleBoxFlat_7a5ou")
+Button/styles/pressed = SubResource("StyleBoxFlat_qdojy")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
+
+[sub_resource type="Theme" id="Theme_byi8v"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("6_co8of")
+Button/styles/hover = SubResource("StyleBoxFlat_7a5ou")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
+
+[sub_resource type="Theme" id="Theme_q8ffd"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("6_co8of")
+Button/styles/disabled = SubResource("StyleBoxFlat_qqh8e")
+Button/styles/focus = SubResource("StyleBoxFlat_qdojy")
+Button/styles/hover = SubResource("StyleBoxFlat_qdojy")
+Button/styles/normal = SubResource("StyleBoxFlat_7a5ou")
+Button/styles/pressed = SubResource("StyleBoxFlat_qdojy")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 14
+Label/fonts/font = ExtResource("8_4msli")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
 
 [sub_resource type="BoxMesh" id="BoxMesh_hvm52"]
 
@@ -293,6 +401,14 @@ mesh = SubResource("QuadMesh_x73q4")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -16.222313, 1.4828258, -0.45287418)
 shape = SubResource("ConvexPolygonShape3D_w6idw")
 
+[node name="Wall5" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(-0.011326934, 0, 0.99993587, 0, 1, 0, -0.99993587, 0, -0.011326934, 10.780367, 2.5, 8.417776)
+mesh = SubResource("QuadMesh_q8ffd")
+
+[node name="Wall6" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(0.99993587, 0, 0.011326893, 0, 1, 0, -0.011326893, 0, 0.99993587, 13.727786, 2.5, 5.383875)
+mesh = SubResource("QuadMesh_q8ffd")
+
 [node name="Player" parent="." instance=ExtResource("2_k70a0")]
 transform = Transform3D(0.07844022, 0, -0.8965752, 0, 0.9, 0, 0.8965752, 0, 0.07844022, -15.424896, 0.1, 7.5)
 
@@ -326,6 +442,7 @@ layout_mode = 2
 
 [node name="ToMainMenu" type="Button" parent="CanvasLayer/Options/VBoxContainer" index="10"]
 layout_mode = 2
+theme = SubResource("Theme_yb6qj")
 theme_override_fonts/font = ExtResource("6_co8of")
 text = "Main Menu"
 
@@ -340,10 +457,15 @@ offset_bottom = 680.0
 
 [node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
 z_index = 1
-offset_left = 24.0
-offset_right = 28.0
-offset_bottom = 27.0
-theme_override_constants/outline_size = 1
+custom_minimum_size = Vector2(196, 32)
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 204.0
+offset_bottom = 37.0
+size_flags_vertical = 2
+theme = SubResource("Theme_byi8v")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("6_co8of")
 theme_override_font_sizes/font_size = 20
 
@@ -359,7 +481,14 @@ offset_right = 20.0
 offset_bottom = -81.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5882353)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 8
 theme_override_fonts/font = ExtResource("8_4msli")
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 
 [node name="MoneyLabel" type="Label" parent="CanvasLayer"]
@@ -367,13 +496,14 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -103.239746
-offset_top = 104.000015
+offset_top = 88.000015
 offset_right = -63.239746
-offset_bottom = 128.00002
+offset_bottom = 118.000015
 grow_horizontal = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("8_4msli")
+theme_override_font_sizes/font_size = 20
 
 [node name="CountdownLabel" type="Label" parent="CanvasLayer"]
 anchors_preset = 8
@@ -403,7 +533,38 @@ grow_horizontal = 2
 theme_override_constants/outline_size = 1
 theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("6_co8of")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
+
+[node name="ShoppingListPanel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 1096.0
+offset_top = 136.0
+offset_right = 1258.0
+offset_bottom = 186.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_q8ffd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShoppingListPanel"]
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/ShoppingListPanel/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_4msli")
+theme_override_font_sizes/font_size = 20
+text = "shopping list"
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/ShoppingListPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ItemsContainer" type="VBoxContainer" parent="CanvasLayer/ShoppingListPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = -8
 
 [node name="CashIcon" type="TextureRect" parent="CanvasLayer"]
 anchors_preset = 1
@@ -426,6 +587,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("10_byi8v")
 expand_mode = 3
 
@@ -450,9 +612,8 @@ bus = &"SFX"
 transform = Transform3D(0.4626545, 0, 0.18960696, 0, 0.5, 0, -0.18960696, 0, 0.4626545, 5.2372956, 1.0226502, -7.7086205)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.5, 7.4585114)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, 7.4585114)
 light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 1.25
 light_size = 0.5
 light_bake_mode = 1
 light_cull_mask = 4294967263
@@ -463,9 +624,8 @@ omni_range = 25.0
 omni_attenuation = 0.25
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 7.2989674)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.954536, 2.5, 7.2989674)
 light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 1.25
 light_size = 0.5
 light_bake_mode = 1
 light_cull_mask = 4294967263
@@ -476,9 +636,8 @@ omni_range = 25.0
 omni_attenuation = 0.25
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.5, -4.3672857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, -4.3672857)
 light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 1.25
 light_size = 0.5
 light_bake_mode = 1
 light_cull_mask = 4294967263
@@ -489,9 +648,8 @@ omni_range = 25.0
 omni_attenuation = 0.25
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -4.3672857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.954536, 2.5, -4.3672857)
 light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 1.25
 light_size = 0.5
 light_bake_mode = 1
 light_cull_mask = 4294967263
@@ -504,7 +662,7 @@ omni_attenuation = 0.25
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.5, 0)
 light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 0.25
+light_energy = 0.05
 light_bake_mode = 1
 shadow_enabled = true
 shadow_opacity = 0.34
@@ -670,6 +828,80 @@ bus = &"BGM"
 volume_db = -5.0
 bus = &"SFX"
 
+[node name="Box005" type="MeshInstance3D" parent="."]
+transform = Transform3D(45, 0, 0, 0, -2.2948478e-07, 5.25, 0, -5.25, -2.2948478e-07, -11.417309, -0.3703382, 11.346934)
+mesh = SubResource("ArrayMesh_8yfkx")
+skeleton = NodePath("")
+
+[node name="ProductSpawns" type="Node3D" parent="."]
+
+[node name="Spawn01" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn02" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn03" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn04" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn05" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn06" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn07" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn08" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="Spawn09" type="Marker3D" parent="ProductSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
+
+[node name="CheeseSect" type="Node3D" parent="."]
+
+[node name="MilkYogurtSect" type="Node3D" parent="."]
+
+[node name="AllantikaSect" type="Node3D" parent="."]
+
+[node name="SnackSect" type="Node3D" parent="."]
+
+[node name="SodasSect" type="Node3D" parent="."]
+
+[node name="AlcoholSect" type="Node3D" parent="."]
+
+[node name="BeerSect" type="Node3D" parent="."]
+
+[node name="BreadSect" type="Node3D" parent="."]
+
+[node name="VegFruitSect" type="Node3D" parent="."]
+
+[node name="HygieneSect" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0758662, 0.20801163, -0.28334427)
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7993894, 4.7683716e-07, -3.7727313)
+mesh = ExtResource("19_q8ffd")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(-0.17507654, 0, 1.9923223, 0, 2, 0, -1.9923223, 0, -0.17507654, -20, 8.4, 18)
+texture = ExtResource("19_8bj48")
+
+[node name="CheeseSect2" parent="." instance=ExtResource("20_w6idw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4944687)
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(0.17431161, 0, 1.9923894, 0, 2, 0, -1.9923894, 0, 0.17431161, -20, 8.4, -20.2)
+flip_h = true
+texture = ExtResource("19_8bj48")
+
+[node name="CleanSect" parent="." instance=ExtResource("21_w6idw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5407653, 0, 3.6121607)
+
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Help" to="." method="_on_help_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Return" to="." method="_on_return_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/ToMainMenu" to="." method="_on_to_main_menu_pressed"]
@@ -684,3 +916,28 @@ bus = &"SFX"
 [editable path="shelfMarker4"]
 [editable path="Freezer"]
 [editable path="Glass"]
+[editable path="CheeseSect2"]
+[editable path="CheeseSect2/monster_can"]
+[editable path="CheeseSect2/monster_can/InteractionArea"]
+[editable path="CheeseSect2/happy_can"]
+[editable path="CheeseSect2/happy_can/InteractionArea"]
+[editable path="CheeseSect2/red_bull_can"]
+[editable path="CheeseSect2/red_bull_can/InteractionArea"]
+[editable path="CheeseSect2/sky_high_can"]
+[editable path="CheeseSect2/sky_high_can/InteractionArea"]
+[editable path="CheeseSect2/red_bull_can2"]
+[editable path="CheeseSect2/red_bull_can2/InteractionArea"]
+[editable path="CheeseSect2/sky_high_can2"]
+[editable path="CheeseSect2/sky_high_can2/InteractionArea"]
+[editable path="CheeseSect2/monster_can2"]
+[editable path="CheeseSect2/monster_can2/InteractionArea"]
+[editable path="CheeseSect2/happy_can2"]
+[editable path="CheeseSect2/happy_can2/InteractionArea"]
+[editable path="CheeseSect2/monster_can3"]
+[editable path="CheeseSect2/monster_can3/InteractionArea"]
+[editable path="CheeseSect2/sky_high_can3"]
+[editable path="CheeseSect2/sky_high_can3/InteractionArea"]
+[editable path="CheeseSect2/happy_can3"]
+[editable path="CheeseSect2/happy_can3/InteractionArea"]
+[editable path="CheeseSect2/red_bull_can3"]
+[editable path="CheeseSect2/red_bull_can3/InteractionArea"]

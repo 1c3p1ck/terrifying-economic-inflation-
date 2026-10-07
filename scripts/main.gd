@@ -1,6 +1,10 @@
 extends Node3D
 
 var shopping_items = [
+	{"name": "Sky High", "price":  2.40},
+	{"name": "Angel Wings", "price":  2.50},
+	{"name": "White Bull", "price":  1.90},
+	{"name": "Happy Faces", "price":  2.00},
 	{"name": "Eggs", "price": 3.50},
 	{"name": "Energy Drink", "price": 2.00},
 	#{"name": "Energy Drink 2", "price": 2.50},
@@ -46,7 +50,7 @@ func generate_shopping_list():
 	var available_items = shopping_items.duplicate()
 	available_items.shuffle()
 
-	for i in range(randi_range(3, 5)):
+	for i in range(randi_range(5, 7)):
 		var item = available_items[i]
 		var quantity = randi_range(1, 3)
 
@@ -63,6 +67,14 @@ func generate_shopping_list():
 	GameState.money = budget
 	print("Budget = ", budget)
 	$CashLabel2.text = "ω%.2f" % budget
+	
+	GameState.shopping_list = shopping_list.duplicate(true)
+	
+	GameState.cart.clear()
+	GameState.collected_items.clear()
+
+	for item in shopping_list.keys():
+		GameState.collected_items[item["name"]] = 0
 
 
 func _on_item_clicked(item_name: String, item: Area3D):

@@ -10,11 +10,17 @@ var current_track :int = 0
 @onready var countdown_label: Label = $CanvasLayer/CountdownLabel
 @onready var time_label: Label = $CanvasLayer/TimeLabel
 
+#@onready var items_container: Label = $CanvasLayer/ShoppingListPanel/VBoxContainer/ItemsContainer
+@onready var items_container: VBoxContainer = $CanvasLayer/ShoppingListPanel/VBoxContainer/ItemsContainer
+
+
 var run_time :float = 0.0
 var timer_running :bool = false
 
 
-func _ready() -> void:
+func _ready() -> void:	
+	update_shopping_list_ui()
+	
 	player.movement_locked = true
 	time_label.text = "00:00"
 
@@ -99,6 +105,67 @@ func update_time_label() -> void:
 	var seconds := int(run_time) % 60
 
 	time_label.text = "%02d:%02d" % [minutes, seconds]
+
+
+func update_shopping_list_ui() -> void:
+	for child in items_container.get_children():
+		child.queue_free()
+
+	for item in GameState.shopping_list.keys():
+		var item_name: String = item["name"]
+		var needed: int = GameState.shopping_list[item]
+		var collected: int = GameState.collected_items.get(item_name, 0)
+
+		var label := Label.new()
+		label.text = "%s %d/%d" % [
+			item_name,
+			collected,
+			needed
+		]
+
+		if item_name in ["Sky High", "White Bull", "Angel Wings", "Happy Faces"]:
+			label.text += "\n-(energy drink)"
+		
+		
+		label.text += "\n"
+		items_container.add_child(label)
+
+
+func collect_item(item_name: String, price: float) -> bool:
+	if GameState.money < price:
+		print("Not enough money")
+		return false
+
+	GameState.money -= price
+
+	if not GameState.cart.has(item_name):
+		GameState.cart[item_name] = 0
+
+	GameState.cart[item_name] += 1
+
+	if GameState.collected_items.has(item_name):
+		var needed := get_required_amount(item_name)
+
+		GameState.collected_items[item_name] = min(
+			GameState.collected_items[item_name] + 1,
+			needed
+		)
+
+	update_shopping_list_ui()
+
+	# update your money HUD too
+	if $Player.has_method("update_money_label"):
+		$Player.update_money_label()
+
+	return true
+
+
+func get_required_amount(item_name: String) -> int:
+	for item in GameState.shopping_list.keys():
+		if item["name"] == item_name:
+			return GameState.shopping_list[item]
+
+	return 0
 
 
 func _on_return_pressed() -> void:

@@ -178,10 +178,15 @@ func update_interaction() -> void:
 
 	var object = interaction_ray.get_collider()
 
+	if object == null or not is_instance_valid(object):
+		return
+
 	if object.has_method("interact"):
 		interaction_label.show()
 
-		if "interaction_text" in object:
+		if object.has_method("get_interaction_text"):
+			interaction_label.text = "[E] " + object.get_interaction_text()
+		elif "interaction_text" in object:
 			interaction_label.text = "[E] " + object.interaction_text
 		else:
 			interaction_label.text = "[E] Interact"
@@ -189,11 +194,14 @@ func update_interaction() -> void:
 
 func handle_interaction_pressed() -> void:
 	if not interaction_ray.is_colliding():
+		print("Ray hit nothing")
 		return
 
 	var object = interaction_ray.get_collider()
+	print("Ray hit: ", object)
 
 	if not object.has_method("interact"):
+		print("Hit object has no interact()")
 		return
 
 	if object.hold_interaction:

@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bkn83wu2sru1e" path="res://assets/HachiMaruPop-Regular.ttf" id="2_34sh5"]
 
 [node name="MenuItem" type="Area3D" groups=["menu_items"]]
+collision_mask = 0
 script = ExtResource("1_mbn2d")
 
 [node name="Model" type="MeshInstance3D" parent="."]

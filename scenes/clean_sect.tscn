@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://b8iaa2ba3euhf"]
+
+[ext_resource type="ArrayMesh" uid="uid://10bmo8hurw0u" path="res://assets/models/shelf_half.obj" id="1_4a2m5"]
+[ext_resource type="PackedScene" uid="uid://b75knptyw7lia" path="res://assets/models/cleaning_product_1.glb" id="2_kfi7q"]
+[ext_resource type="PackedScene" uid="uid://dkxaaqiopvp8e" path="res://assets/models/cleaning_product_2.glb" id="3_nmqyw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kfi7q"]
+size = Vector3(1.8, 1, 0.7)
+
+[node name="CleanSect" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="ShelfHalf" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4108988, -1.1920929e-07, -0.025950909)
+mesh = ExtResource("1_4a2m5")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.359, 0.5, -0.37)
+shape = SubResource("BoxShape3D_kfi7q")
+
+[node name="cleaning_product_1" parent="." instance=ExtResource("2_kfi7q")]
+transform = Transform3D(-0.049651675, 0, 0.99876654, 0, 1, 0, -0.99876654, 0, -0.049651675, -0.93, 0.73, -0.52)
+
+[node name="SM_Bleach_01_Asset 2_0" parent="cleaning_product_1" index="0"]
+transform = Transform3D(0.014414716, -0.0041492106, -1.8136775e-10, 0, -6.556708e-10, 0.015, -0.0041492106, -0.014414716, -6.300872e-10, 0, 0, 0)
+
+[node name="cleaning_product_2" parent="." instance=ExtResource("3_nmqyw")]
+transform = Transform3D(0.8824637, 0, 0.47038054, 0, 1, 0, -0.47038054, 0, 0.8824637, -1.25, 0.71, -0.52)
+
+[node name="SM_Detergent_Powder_01_Asset 2_0" parent="cleaning_product_2" index="0"]
+transform = Transform3D(0.014463924, -0.0039742817, -1.7372137e-10, 0, -6.556708e-10, 0.015, -0.0039742817, -0.014463924, -6.322382e-10, 0, 0, 0)
+
+[editable path="cleaning_product_1"]
+[editable path="cleaning_product_2"]

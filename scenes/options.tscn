@@ -1,11 +1,128 @@
-[gd_scene load_steps=3 format=3 uid="uid://7gv451nrsn77"]
+[gd_scene load_steps=19 format=3 uid="uid://7gv451nrsn77"]
 
 [ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="1_c2u1v"]
 [ext_resource type="Script" uid="uid://tj6lhy5ltao" path="res://scripts/options.gd" id="1_yjkok"]
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yjkok"]
+color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
+[sub_resource type="Gradient" id="Gradient_yjkok"]
+colors = PackedColorArray(0.4117647, 0.5882353, 1, 0.8039216, 1.0309138, 0.9098194, 1.0309138, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2iy26"]
+gradient = SubResource("Gradient_yjkok")
+width = 10
+height = 8
+
+[sub_resource type="Gradient" id="Gradient_2iy26"]
+colors = PackedColorArray(1.2747362, 1.1438694, 1.353256, 0.8039216, 1.0309138, 0.9098194, 1.0309138, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kv8mn"]
+gradient = SubResource("Gradient_2iy26")
+width = 12
+height = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2iy26"]
+bg_color = Color(0.15719259, 0.51482874, 0.7668664, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kv8mn"]
+bg_color = Color(0.15686275, 0.5137255, 0.76862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yjkok"]
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 1)
+
+[sub_resource type="Theme" id="Theme_2iy26"]
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+HSlider/icons/grabber = SubResource("GradientTexture2D_2iy26")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_2iy26")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_kv8mn")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_2iy26")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_kv8mn")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh8e"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.37254903)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 0.39215687)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdojy"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 6
+border_width_top = 4
+border_width_right = 6
+border_width_bottom = 4
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a5ou"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+bg_color = Color(0.9490196, 0.827451, 0.53333336, 0.8039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45882353, 0.6156863, 0.5921569, 1)
+border_blend = true
+shadow_color = Color(0, 0.39215687, 0.49019608, 0.49019608)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2jmy"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0phst"]
+bg_color = Color(0.8039216, 0.019607844, 0.09803922, 1)
+
+[sub_resource type="Theme" id="Theme_yjkok"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("1_c2u1v")
+Button/styles/disabled = SubResource("StyleBoxFlat_qqh8e")
+Button/styles/focus = SubResource("StyleBoxFlat_qdojy")
+Button/styles/hover = SubResource("StyleBoxFlat_qdojy")
+Button/styles/normal = SubResource("StyleBoxFlat_7a5ou")
+Button/styles/pressed = SubResource("StyleBoxFlat_qdojy")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
+
+[sub_resource type="Theme" id="Theme_kv8mn"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("1_c2u1v")
+Button/styles/disabled = SubResource("StyleBoxFlat_qqh8e")
+Button/styles/focus = SubResource("StyleBoxFlat_qdojy")
+Button/styles/hover = SubResource("StyleBoxFlat_qdojy")
+Button/styles/normal = SubResource("StyleBoxFlat_7a5ou")
+Button/styles/pressed = SubResource("StyleBoxFlat_qdojy")
+HSeparator/styles/separator = SubResource("StyleBoxLine_yjkok")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
+
 [node name="Options" type="PanelContainer"]
 offset_right = 40.0
 offset_bottom = 40.0
+theme = SubResource("Theme_2iy26")
 script = ExtResource("1_yjkok")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -18,6 +135,7 @@ custom_minimum_size = Vector2(64, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = SubResource("Theme_yjkok")
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "HELP"
 
@@ -30,6 +148,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBoxContainer/BGMRow"]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "BGM"
 
@@ -47,6 +166,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBoxContainer/SFXRow"]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "SFX"
 
@@ -62,6 +182,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBoxContainer/Ambience"]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "Ambience"
 
@@ -77,6 +198,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBoxContainer/SensitivityRow"]
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "Mouse
 Sensitivity"
@@ -96,6 +218,7 @@ custom_minimum_size = Vector2(64, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = SubResource("Theme_kv8mn")
 theme_override_fonts/font = ExtResource("1_c2u1v")
 text = "RETURN"
 

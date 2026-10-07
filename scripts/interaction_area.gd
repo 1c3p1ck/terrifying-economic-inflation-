@@ -6,8 +6,15 @@ extends Area3D
 
 
 func interact(player) -> void:
+	print("InteractionArea interacted with")
+	
+	if target:
+		print("Target is: ", target)
+	
 	if target and target.has_method("interact"):
 		target.interact(player)
+	else:
+			print("No valid target/interact method")
 
 
 func start_interact(player) -> void:
@@ -18,3 +25,13 @@ func start_interact(player) -> void:
 func stop_interact(player) -> void:
 	if target and target.has_method("stop_grinder"):
 		target.stop_grinder(player)
+
+
+func get_interaction_text() -> String:
+	if target and target.has_method("get_current_price"):
+		return "%s\n_\nω%.2f" % [
+			interaction_text,
+			target.get_current_price()
+		]
+
+	return interaction_text
