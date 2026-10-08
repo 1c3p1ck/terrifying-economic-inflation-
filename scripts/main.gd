@@ -5,18 +5,14 @@ var shopping_items = [
 	{"name": "Angel Wings", "price":  2.50},
 	{"name": "White Bull", "price":  1.90},
 	{"name": "Happy Faces", "price":  2.00},
-	{"name": "Eggs", "price": 3.50},
-	{"name": "Energy Drink", "price": 2.00},
-	#{"name": "Energy Drink 2", "price": 2.50},
-	{"name": "Tendies", "price": 5.00},
-	{"name": "Dorritos", "price": 3.00},
-	{"name": "Chips", "price": 2.50},
-	{"name": "Coffee", "price": 4.00},
-	{"name": "Sandwich", "price": 4.50},
-	{"name": "Turkey Slices", "price": 6.00},
-	{"name": "Cheese Slices", "price": 3.50},
-	#{"name": "Cheddar Slices", "price": 4.00},
-	{"name": "Frozen Pizza", "price": 7.00}
+	{"name": "eggs", "price": 3.00},
+	{"name": "緑色のクソ", "price": 1.70},
+	{"name": "Sweet Lobotomy", "price": 1.50},
+	{"name": "Laughing Stock", "price": 2.50},
+	{"name": "AΣXHMO", "price": 7.00},
+	{"name": "Frozen Pizza", "price": 9.60},
+	{"name": "Sausage Fest", "price": 5.10},
+	{"name": "Expired Milk", "price": 0.90}
 ]
 
 var shopping_list = {}
@@ -52,7 +48,7 @@ func generate_shopping_list():
 
 	for i in range(randi_range(5, 7)):
 		var item = available_items[i]
-		var quantity = randi_range(1, 3)
+		var quantity = randi_range(1, 5)
 
 		shopping_list[item] = quantity
 

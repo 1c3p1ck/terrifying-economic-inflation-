@@ -233,16 +233,16 @@ material_override = SubResource("StandardMaterial3D_jbj1t")
 mesh = ExtResource("8_85g3d")
 
 [node name="ShoppingList" type="Label3D" parent="ShoppingList/Model" index="0"]
-transform = Transform3D(0.72416925, 0.19513421, 0.0012459813, -6.153966e-11, -0.004788841, 0.7499849, 0.19513819, -0.7241545, -0.004623908, -0.04867801, 0.014584005, -0.0934903)
+transform = Transform3D(0.72416925, 0.19513421, 0.0012459813, -6.153966e-11, -0.004788841, 0.7499849, 0.19513819, -0.7241545, -0.004623908, -0.051312625, 0.014584005, -0.09069872)
 pixel_size = 0.0015
 modulate = Color(0, 0, 0, 1)
 text = "test"
 font = ExtResource("15_jkv2x")
-font_size = 12
+font_size = 11
 outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
-line_spacing = 1.0
+line_spacing = 1.1
 
 [node name="CollisionShape3D" parent="ShoppingList" index="1"]
 transform = Transform3D(0.99928814, 0, -0.03772506, 0, 1, 0, 0.03772506, 0, 0.99928814, 0, 0, 0)

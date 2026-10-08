@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c6cbd01so76as"
-path="res://.godot/imported/cleaning_product_3.glb-4bf0f573f92674777c89cc75b342e586.scn"
+uid="uid://cfe5k3g5b6iws"
+path="res://.godot/imported/Oreo.glb-e9900c00fbecca4ea2f62965304c8df1.scn"
 
 [deps]
 
-source_file="res://assets/models/cleaning_product_3.glb"
-dest_files=["res://.godot/imported/cleaning_product_3.glb-4bf0f573f92674777c89cc75b342e586.scn"]
+source_file="res://assets/models/Oreo.glb"
+dest_files=["res://.godot/imported/Oreo.glb-e9900c00fbecca4ea2f62965304c8df1.scn"]
 
 [params]
 

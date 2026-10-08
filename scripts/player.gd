@@ -1,8 +1,10 @@
 extends CharacterBody3D
 
+var health_regen_enabled :bool = true
+
 @export_category("Movement")
-@export var walk_speed := 2.7
-@export var run_speed := 6.0
+@export var walk_speed := 2.5
+@export var run_speed := 4.0
 @export var time_to_run := 1.5
 @export var acceleration := 10.0
 @export var deceleration := 12.0
@@ -94,6 +96,9 @@ func _unhandled_input(event):
 
 
 func regenerate_health(delta: float) -> void:
+	if not health_regen_enabled:
+		return
+	
 	if health < max_health:
 		health += health_regen_per_second * delta
 		health = min(health, max_health)

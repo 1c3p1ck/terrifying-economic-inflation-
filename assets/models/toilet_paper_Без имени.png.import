@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpt22fpwgvehj"
-path.s3tc="res://.godot/imported/cleaning_product_3_Image_6.png-12718ab1ba8a72464ce39e86f1a9c328.s3tc.ctex"
+uid="uid://due86p5jhxma6"
+path.s3tc="res://.godot/imported/toilet_paper_Без имени.png-5c2e7b57bab049e6ad92e03dba54396f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "c5719fc1cb73a9f4cc67e36845c30b35"
+"md5": "660c186e15e30d93a96036fef958b211"
 }
 
 [deps]
 
-source_file="res://assets/models/cleaning_product_3_Image_6.png"
-dest_files=["res://.godot/imported/cleaning_product_3_Image_6.png-12718ab1ba8a72464ce39e86f1a9c328.s3tc.ctex"]
+source_file="res://assets/models/toilet_paper_Без имени.png"
+dest_files=["res://.godot/imported/toilet_paper_Без имени.png-5c2e7b57bab049e6ad92e03dba54396f.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://assets/models/cleaning_product_3_Image_6.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

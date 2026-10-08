@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f3p8ndoxid7t"
-path.s3tc="res://.godot/imported/cleaning_product_3_Image_4.png-8adee1c8a5123cdab23382b68d1f295d.s3tc.ctex"
+uid="uid://bxkve65k03ogq"
+path.s3tc="res://.godot/imported/sweet_lobotomy_snack_Image_5.png-f30e03b1fc8b3b74fcfd69dc7820cb29.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "1f4a293070887e24e8b517b567eb79d8"
+"md5": "728ea68ffbebb7de0fa92ca04e2bb84e"
 }
 
 [deps]
 
-source_file="res://assets/models/cleaning_product_3_Image_4.png"
-dest_files=["res://.godot/imported/cleaning_product_3_Image_4.png-8adee1c8a5123cdab23382b68d1f295d.s3tc.ctex"]
+source_file="res://assets/models/sweet_lobotomy_snack_Image_5.png"
+dest_files=["res://.godot/imported/sweet_lobotomy_snack_Image_5.png-f30e03b1fc8b3b74fcfd69dc7820cb29.s3tc.ctex"]
 
 [params]
 
@@ -29,8 +29,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=8
+roughness/src_normal="res://assets/models/sweet_lobotomy_snack_Image_6.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

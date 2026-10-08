@@ -1,14 +1,17 @@
-[gd_scene load_steps=58 format=4 uid="uid://dswl303q4iyd4"]
+[gd_scene load_steps=72 format=4 uid="uid://dswl303q4iyd4"]
 
 [ext_resource type="Texture2D" uid="uid://d3py4x4m53ugm" path="res://assets/textures/Floor2.png" id="1_iks0y"]
 [ext_resource type="Script" uid="uid://befj831as0a0t" path="res://scripts/market.gd" id="1_k70a0"]
 [ext_resource type="PackedScene" uid="uid://uypytpn4ijq7" path="res://scenes/player.tscn" id="2_k70a0"]
 [ext_resource type="PackedScene" uid="uid://cw6ktu7j2bkeb" path="res://assets/models/Male_Casual.fbx" id="4_7bpo7"]
 [ext_resource type="PackedScene" uid="uid://7gv451nrsn77" path="res://scenes/options.tscn" id="5_d6tgm"]
+[ext_resource type="PackedScene" uid="uid://yucnu6q0jjny" path="res://scenes/dupe_shelves.tscn" id="5_osrly"]
+[ext_resource type="PackedScene" uid="uid://b6bmet1vryuh0" path="res://scenes/clean_sect2.tscn" id="6_0v4yx"]
 [ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="6_co8of"]
 [ext_resource type="PackedScene" uid="uid://djwagd8l03163" path="res://scenes/help_panel.tscn" id="6_ygeob"]
 [ext_resource type="FontFile" uid="uid://bkn83wu2sru1e" path="res://assets/HachiMaruPop-Regular.ttf" id="8_4msli"]
 [ext_resource type="Script" uid="uid://bq6vav7umdvo5" path="res://scripts/meat_grinder.gd" id="8_ennqm"]
+[ext_resource type="PackedScene" uid="uid://dprbldrxv2a4c" path="res://scenes/dupe_freezer.tscn" id="9_0v4yx"]
 [ext_resource type="PackedScene" uid="uid://b8pgb8euda2ns" path="res://scenes/interaction_area.tscn" id="9_hvm52"]
 [ext_resource type="Texture2D" uid="uid://b5v5ltu6dnnlp" path="res://assets/textures/cash1.png" id="9_wa5cj"]
 [ext_resource type="Texture2D" uid="uid://d3or4tqr446bh" path="res://assets/textures/Effect_6.png" id="10_byi8v"]
@@ -17,13 +20,66 @@
 [ext_resource type="PackedScene" uid="uid://bk6wa7kn0jqwu" path="res://assets/models/Freezer.glb" id="14_4okcq"]
 [ext_resource type="PackedScene" uid="uid://drxdmb1cadaip" path="res://assets/models/Door.glb" id="15_8yfkx"]
 [ext_resource type="PackedScene" uid="uid://dxdfdr8t3705h" path="res://assets/models/Glass.glb" id="16_x73q4"]
-[ext_resource type="Texture2D" uid="uid://b30ktc41ny6oc" path="res://assets/textures/vlcsnap-2022-10-11-13h26m55s447.jpg" id="19_8bj48"]
-[ext_resource type="ArrayMesh" uid="uid://caxip2wpn4dit" path="res://assets/models/shelf.obj" id="19_q8ffd"]
 [ext_resource type="PackedScene" uid="uid://blqohdb1hml4q" path="res://scenes/sodas_sect.tscn" id="20_w6idw"]
+[ext_resource type="Shader" uid="uid://w7rfee63ouah" path="res://assets/sky.gdshader" id="21_23wqn"]
 [ext_resource type="PackedScene" uid="uid://b8iaa2ba3euhf" path="res://scenes/clean_sect.tscn" id="21_w6idw"]
+[ext_resource type="PackedScene" uid="uid://bcr8nkgc2b3nx" path="res://scenes/snack_sect.tscn" id="22_23wqn"]
+[ext_resource type="PackedScene" uid="uid://d2okapc6g0d2l" path="res://scenes/allantika_sect.tscn" id="23_u27nh"]
+[ext_resource type="PackedScene" uid="uid://hhy862cu81p7" path="res://scenes/milk_sect.tscn" id="24_yuhdm"]
+[ext_resource type="PackedScene" uid="uid://dywqxbsjdqg4s" path="res://scenes/veggies_sect.tscn" id="25_q1gjl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u27nh"]
+shader = ExtResource("21_23wqn")
+shader_parameter/day_top_color = Color(0.1, 0.6, 1, 1)
+shader_parameter/day_bottom_color = Color(0.4, 0.8, 1, 1)
+shader_parameter/sunset_top_color = Color(0.7, 0.75, 1, 1)
+shader_parameter/sunset_bottom_color = Color(1, 0.5, 0.7, 1)
+shader_parameter/night_top_color = Color(0.02, 0, 0.04, 1)
+shader_parameter/night_bottom_color = Color(0.1, 0, 0.2, 1)
+shader_parameter/horizon_color = Color(0.7019608, 0.7490196, 1, 1)
+shader_parameter/horizon_blur = 1.0
+shader_parameter/sun_color = Color(10, 8, 1, 1)
+shader_parameter/sun_sunset_color = Color(10, 0, 0, 1)
+shader_parameter/sun_size = 0.2
+shader_parameter/sun_blur = 10.0
+shader_parameter/moon_color = Color(1, 0.95, 0.7, 1)
+shader_parameter/moon_size = 0.06
+shader_parameter/moon_blur = 0.1
+shader_parameter/clouds_edge_color = Color(0.8, 0.8, 0.98, 1)
+shader_parameter/clouds_top_color = Color(1, 1, 1, 1)
+shader_parameter/clouds_middle_color = Color(0.92, 0.92, 0.98, 1)
+shader_parameter/clouds_bottom_color = Color(0.83, 0.83, 0.94, 1)
+shader_parameter/clouds_speed = 2.0
+shader_parameter/clouds_direction = 0.2
+shader_parameter/clouds_scale = 1.0
+shader_parameter/clouds_cutoff = 0.3
+shader_parameter/clouds_fuzziness = 0.5
+shader_parameter/clouds_weight = 0.0
+shader_parameter/clouds_blur = 0.25
+shader_parameter/stars_speed = 1.0
+shader_parameter/overwritten_time = 0.0
+
+[sub_resource type="Sky" id="Sky_yuhdm"]
+sky_material = SubResource("ShaderMaterial_u27nh")
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_q1gjl"]
+background_mode = 2
+background_energy_multiplier = 0.9
+sky = SubResource("Sky_yuhdm")
+ambient_light_source = 1
+reflected_light_source = 1
+glow_bloom = 0.3
+fog_mode = 1
+fog_density = 0.5
+fog_aerial_perspective = 0.5
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1syoy"]
 size = Vector2(40, 40)
+
+[sub_resource type="QuadMesh" id="QuadMesh_w6idw"]
+size = Vector2(40, 60)
+orientation = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl13t"]
 albedo_texture = ExtResource("1_iks0y")
@@ -59,14 +115,17 @@ size = Vector2(30, 2.5)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w6idw"]
 points = PackedVector3Array(14.999998, 1.25, 0, 14.999998, -1.25, 0, -15, 1.25, 0, -15, -1.25, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_q8ffd"]
-lightmap_size_hint = Vector2i(32, 27)
-flip_faces = true
-add_uv2 = true
-size = Vector2(6, 5)
+[sub_resource type="BoxMesh" id="BoxMesh_0v4yx"]
+size = Vector3(6, 5.05, 0.01)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7bpo7"]
-size = Vector3(0.02, 0.02, 0.04)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0v4yx"]
+points = PackedVector3Array(3, 2.5, 0, 3, -2.5, 0, -3, 2.5, 0, -3, -2.5, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v2dgo"]
+points = PackedVector3Array(3, 2.5, 0, 3, -2.5, 0, -3, 2.5, 0, -3, -2.5, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2dgo"]
+size = Vector3(5.7, 4, 6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh8e"]
 content_margin_left = 8.0
@@ -166,10 +225,17 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_yjkok")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_h2jmy")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_0phst")
 
-[sub_resource type="BoxMesh" id="BoxMesh_hvm52"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_7bpo7"]
+size = Vector3(0.02, 0.02, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hvm52"]
 size = Vector3(1, 1.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hvm52"]
+size = Vector3(1, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v4yx"]
+size = Vector3(1, 1, 1.495)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4okcq"]
 resource_name = "01 - Default"
@@ -354,10 +420,67 @@ shadow_mesh = SubResource("ArrayMesh_c0xui")
 
 [node name="Market" type="Node3D"]
 script = ExtResource("1_k70a0")
+shelf_scenes = Array[PackedScene]([ExtResource("21_w6idw"), ExtResource("22_23wqn"), ExtResource("25_q1gjl"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("6_0v4yx"), ExtResource("22_23wqn"), ExtResource("25_q1gjl"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("5_osrly"), ExtResource("6_0v4yx"), ExtResource("22_23wqn"), ExtResource("25_q1gjl")])
+freezer_scenes = Array[PackedScene]([ExtResource("23_u27nh"), ExtResource("24_yuhdm"), ExtResource("20_w6idw"), ExtResource("9_0v4yx"), ExtResource("9_0v4yx"), ExtResource("20_w6idw")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_q1gjl")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, 3.728445)
+light_color = Color(1, 0.9411765, 0.88235295, 1)
+light_energy = 0.6
+light_size = 0.5
+light_bake_mode = 1
+light_cull_mask = 4294967263
+shadow_enabled = true
+shadow_normal_bias = 2.0
+shadow_opacity = 0.25
+omni_range = 25.0
+omni_attenuation = 0.25
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, -3.6143222)
+light_color = Color(1, 0.9411765, 0.88235295, 1)
+light_energy = 0.6
+light_size = 0.5
+light_bake_mode = 1
+light_cull_mask = 4294967263
+shadow_enabled = true
+shadow_normal_bias = 2.0
+shadow_opacity = 0.25
+omni_range = 25.0
+omni_attenuation = 0.25
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.954536, 2.5, -3.6143222)
+light_color = Color(1, 0.9411765, 0.88235295, 1)
+light_energy = 0.6
+light_size = 0.5
+light_bake_mode = 1
+light_cull_mask = 4294967263
+shadow_enabled = true
+shadow_normal_bias = 2.0
+shadow_opacity = 0.25
+omni_range = 25.0
+omni_attenuation = 0.25
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9067057, 0.42176393, 0, -0.42176393, 0.9067057, 0, 2.5, 0)
+light_color = Color(1, 0.9411765, 0.88235295, 1)
+light_energy = 0.1
+light_bake_mode = 1
+shadow_enabled = true
+shadow_opacity = 0.34
+directional_shadow_mode = 0
 
 [node name="Ceilling" type="MeshInstance3D" parent="."]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.002450943, 5.007494, -0.008410454)
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.022807121, 5.007494, 0.014197826)
 mesh = SubResource("PlaneMesh_1syoy")
+
+[node name="road" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, 0, 0, 0, 1, -36, -0.3998495, 0)
+mesh = SubResource("QuadMesh_w6idw")
 
 [node name="Floor" type="StaticBody3D" parent="."]
 
@@ -370,19 +493,19 @@ skeleton = NodePath("../..")
 shape = SubResource("ConvexPolygonShape3D_x73q4")
 
 [node name="Wall1" type="MeshInstance3D" parent="Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 11.392761)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 7)
 mesh = SubResource("QuadMesh_4okcq")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 10.59691)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 6.6)
 shape = SubResource("ConvexPolygonShape3D_yb6qj")
 
 [node name="Wall2" type="MeshInstance3D" parent="Floor"]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.5, -9.700968)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.5, -8)
 mesh = SubResource("QuadMesh_4okcq")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Floor"]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.5, -9.214724)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.5, -7.6)
 shape = SubResource("ConvexPolygonShape3D_q8ffd")
 
 [node name="Wall3" type="MeshInstance3D" parent="Floor"]
@@ -390,7 +513,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.7
 mesh = SubResource("QuadMesh_yb6qj")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Floor"]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.864569, 2.5, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.4, 2.5, 0)
 shape = SubResource("ConvexPolygonShape3D_8bj48")
 
 [node name="Wall4" type="MeshInstance3D" parent="Floor"]
@@ -402,25 +525,30 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -16.
 shape = SubResource("ConvexPolygonShape3D_w6idw")
 
 [node name="Wall5" type="MeshInstance3D" parent="Floor"]
-transform = Transform3D(-0.011326934, 0, 0.99993587, 0, 1, 0, -0.99993587, 0, -0.011326934, 10.780367, 2.5, 8.417776)
-mesh = SubResource("QuadMesh_q8ffd")
+transform = Transform3D(-0.011326934, 0, 0.99993587, 0, 1, 0, -0.99993587, 0, -0.011326934, 10.790667, 2.5, 4.602623)
+mesh = SubResource("BoxMesh_0v4yx")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(-0.011326934, 0, 0.99993587, 0, 1, 0, -0.99993587, 0, -0.011326934, 10.530765, 2.5, 4.602623)
+shape = SubResource("ConvexPolygonShape3D_0v4yx")
 
 [node name="Wall6" type="MeshInstance3D" parent="Floor"]
-transform = Transform3D(0.99993587, 0, 0.011326893, 0, 1, 0, -0.011326893, 0, 0.99993587, 13.727786, 2.5, 5.383875)
-mesh = SubResource("QuadMesh_q8ffd")
+transform = Transform3D(0.99993587, 0, 0.011326893, 0, 1, 0, -0.011326893, 0, 0.99993587, 13.738086, 2.5, 1.5687218)
+mesh = SubResource("BoxMesh_0v4yx")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(0.99993587, 0, 0.011326893, 0, 1, 0, -0.011326893, 0, 0.99993587, 13.738086, 2.5, 1.2501869)
+shape = SubResource("ConvexPolygonShape3D_v2dgo")
+
+[node name="SafeZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.692482, 0, 3.7751231)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeZone"]
+transform = Transform3D(0.99996185, 0, 0.008726534, 0, 1, 0, -0.008726534, 0, 0.99996185, -0.23132324, 1.9693372, 0.5783062)
+shape = SubResource("BoxShape3D_v2dgo")
 
 [node name="Player" parent="." instance=ExtResource("2_k70a0")]
-transform = Transform3D(0.07844022, 0, -0.8965752, 0, 0.9, 0, 0.8965752, 0, 0.07844022, -15.424896, 0.1, 7.5)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
-transform = Transform3D(22.57349, -25.425133, -3.0309122e-06, 0, -4.053116e-06, 33.999996, -25.425135, -22.573488, -2.6909697e-06, -8.359961, 0, 0.47014093)
-
-[node name="Male_Casual" parent="StaticBody3D" instance=ExtResource("4_7bpo7")]
-transform = Transform3D(0.01, 0, 0, 0, -1.1920931e-09, -0.010000002, 0, 0.010000002, -1.1920931e-09, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 1, -7.1054274e-15, 3.5527137e-15, -7.1054274e-15, 1, 0, 0, 0.020388035)
-shape = SubResource("BoxShape3D_7bpo7")
+transform = Transform3D(0.07844022, 0, -0.8965752, 0, 0.9, 0, 0.8965752, 0, 0.07844022, -15.424896, 0.1, 3.8373952)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -556,7 +684,6 @@ size_flags_vertical = 6
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_4msli")
 theme_override_font_sizes/font_size = 20
-text = "shopping list"
 
 [node name="HSeparator" type="HSeparator" parent="CanvasLayer/ShoppingListPanel/VBoxContainer"]
 layout_mode = 2
@@ -591,85 +718,159 @@ mouse_filter = 2
 texture = ExtResource("10_byi8v")
 expand_mode = 3
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1760235, 0.59174204, -7.6837726)
-mesh = SubResource("BoxMesh_hvm52")
-script = ExtResource("8_ennqm")
+[node name="TestBody" type="StaticBody3D" parent="."]
+transform = Transform3D(22.57349, -25.425133, -3.0309122e-06, 0, -4.053116e-06, 33.999996, -25.425135, -22.573488, -2.6909697e-06, -8.359961, 0, 0.47014093)
 
-[node name="InteractionArea" parent="MeshInstance3D" node_paths=PackedStringArray("target") instance=ExtResource("9_hvm52")]
+[node name="Male_Casual" parent="TestBody" instance=ExtResource("4_7bpo7")]
+transform = Transform3D(0.01, 0, 0, 0, -1.1920931e-09, -0.010000002, 0, 0.010000002, -1.1920931e-09, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestBody"]
+transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 1, -7.1054274e-15, 3.5527137e-15, -7.1054274e-15, 1, 0, 0, 0.020388035)
+shape = SubResource("BoxShape3D_7bpo7")
+
+[node name="MeatGrinderBody" type="StaticBody3D" parent="."]
+
+[node name="InteractionArea" parent="MeatGrinderBody" node_paths=PackedStringArray("target") instance=ExtResource("9_hvm52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.221388, 0.5162488, 0.85332584)
 interaction_text = "Hold E to shove your hand!"
 hold_interaction = true
-target = NodePath("..")
+target = NodePath("../MeshMeatGrinder")
 
-[node name="CollisionShape3D" parent="MeshInstance3D/InteractionArea" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+[node name="CollisionShape3D" parent="MeatGrinderBody/InteractionArea" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6764082, 0)
 shape = SubResource("BoxShape3D_hvm52")
 
-[node name="GrinderSound" type="AudioStreamPlayer3D" parent="MeshInstance3D"]
+[node name="MeshMeatGrinder" type="MeshInstance3D" parent="MeatGrinderBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.221388, 0.5162488, 0.8526306)
+mesh = SubResource("BoxMesh_hvm52")
+skeleton = NodePath("../..")
+script = ExtResource("8_ennqm")
+
+[node name="GrinderSound" type="AudioStreamPlayer3D" parent="MeatGrinderBody/MeshMeatGrinder"]
 bus = &"SFX"
 
-[node name="Sketchfab_Scene" parent="." instance=ExtResource("12_k7ps5")]
-transform = Transform3D(0.4626545, 0, 0.18960696, 0, 0.5, 0, -0.18960696, 0, 0.4626545, 5.2372956, 1.0226502, -7.7086205)
+[node name="MeatGrinder" parent="MeatGrinderBody/MeshMeatGrinder" instance=ExtResource("12_k7ps5")]
+transform = Transform3D(0.4626545, 0, 0.18960696, 0, 0.5, 0, -0.18960696, 0, 0.4626545, 0.061272144, 0.4309082, -0.024847984)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, 7.4585114)
-light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_size = 0.5
-light_bake_mode = 1
-light_cull_mask = 4294967263
-shadow_enabled = true
-shadow_normal_bias = 2.0
-shadow_opacity = 0.25
-omni_range = 25.0
-omni_attenuation = 0.25
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeatGrinderBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.221388, 0.5162488, 0.85332584)
+shape = SubResource("BoxShape3D_0v4yx")
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.954536, 2.5, 7.2989674)
-light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_size = 0.5
-light_bake_mode = 1
-light_cull_mask = 4294967263
-shadow_enabled = true
-shadow_normal_bias = 2.0
-shadow_opacity = 0.25
-omni_range = 25.0
-omni_attenuation = 0.25
+[node name="ShelfSpawnPoints" type="Node3D" parent="."]
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011498, 2.5, -4.3672857)
-light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_size = 0.5
-light_bake_mode = 1
-light_cull_mask = 4294967263
-shadow_enabled = true
-shadow_normal_bias = 2.0
-shadow_opacity = 0.25
-omni_range = 25.0
-omni_attenuation = 0.25
+[node name="Shelf01" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.41189, 0, -3.14)
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.954536, 2.5, -4.3672857)
-light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_size = 0.5
-light_bake_mode = 1
-light_cull_mask = 4294967263
-shadow_enabled = true
-shadow_normal_bias = 2.0
-shadow_opacity = 0.25
-omni_range = 25.0
-omni_attenuation = 0.25
+[node name="Shelf02" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5856485, 0, -3.52)
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.5, 0)
-light_color = Color(1, 0.9411765, 0.88235295, 1)
-light_energy = 0.05
-light_bake_mode = 1
-shadow_enabled = true
-shadow_opacity = 0.34
-directional_shadow_mode = 0
+[node name="Shelf03" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9382956, 0, -3.14)
+
+[node name="Shelf04" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.1120541, 0, -3.52)
+
+[node name="Shelf05" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26376653, 0, -3.14)
+
+[node name="Shelf06" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.090008, 0, -3.52)
+
+[node name="Shelf07" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5716908, 0, -3.14)
+
+[node name="Shelf08" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3979323, 0, -3.52)
+
+[node name="Shelf09" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.048592, 0, -3.14)
+
+[node name="Shelf10" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.8748336, 0, -3.52)
+
+[node name="Shelf11" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.347125, 0, -3.14)
+
+[node name="Shelf12" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.173367, 0, -3.52)
+
+[node name="Shelf13" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.0890417, 0, -7.7088156)
+
+[node name="Shelf14" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.249322, 0, -7.7088156)
+
+[node name="Shelf15" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10.375122, 0, -7.7088156)
+
+[node name="Shelf16" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.535402, 0, -7.7088156)
+
+[node name="Shelf17" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 14.920904, 0, -7.7088156)
+
+[node name="Shelf18" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.532076, 0, -4.778452)
+
+[node name="Shelf19" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.41189, 0, 1.5363729)
+
+[node name="Shelf20" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5856485, 0, 1.156373)
+
+[node name="Shelf21" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9382956, 0, 1.5363729)
+
+[node name="Shelf22" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.1120541, 0, 1.156373)
+
+[node name="Shelf23" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26376653, 0, 1.5363729)
+
+[node name="Shelf24" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.090008, 0, 1.156373)
+
+[node name="Shelf25" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5716908, 0, 1.5363729)
+
+[node name="Shelf26" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3979323, 0, 1.156373)
+
+[node name="Shelf27" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.048592, 0, 1.5363729)
+
+[node name="Shelf28" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.8748336, 0, 1.156373)
+
+[node name="Shelf29" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.347125, 0, 1.5363729)
+
+[node name="Shelf30" type="Marker3D" parent="ShelfSpawnPoints"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.173367, 0, 1.156373)
+
+[node name="FreezerSpawnPoints" type="Node3D" parent="."]
+
+[node name="Freezer01" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2247908, 0, 6.885417)
+
+[node name="Freezer02" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4630432, 0, 6.885417)
+
+[node name="Freezer03" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2902212, 0, 6.885417)
+
+[node name="Freezer04" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0861, 0, 6.885417)
+
+[node name="Freezer05" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8506064, 0, 6.885417)
+
+[node name="Freezer06" type="Marker3D" parent="FreezerSpawnPoints"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.667419, 0, 4.612047)
 
 [node name="shelfMarker1" parent="." instance=ExtResource("13_1syoy")]
-transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, -7.5, 0, 4.0517893)
+transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, -7.2248654, 0, 1.8177955)
+visible = false
 
 [node name="Box001" parent="shelfMarker1" index="0"]
 transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
@@ -695,72 +896,41 @@ transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 2.2, 0, 0)
 mesh = SubResource("ArrayMesh_8yfkx")
 skeleton = NodePath("")
 
-[node name="shelfMarker2" parent="." instance=ExtResource("13_1syoy")]
-transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, -7.5, 0, -2.2899733)
-
-[node name="Box001" parent="shelfMarker2" index="0"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-
-[node name="Box002" type="MeshInstance3D" parent="shelfMarker2"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0.55, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
-[node name="Box003" type="MeshInstance3D" parent="shelfMarker2"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 1.1, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
-[node name="Box004" type="MeshInstance3D" parent="shelfMarker2"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 1.65, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
-[node name="Box005" type="MeshInstance3D" parent="shelfMarker2"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 2.2, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
 [node name="shelfMarker4" parent="." instance=ExtResource("13_1syoy")]
-transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, 2.6280093, 0, -9.449944)
+transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, 2.6280093, 0, -6.9803386)
 
 [node name="Box001" parent="shelfMarker4" index="0"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0.54, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_8yfkx")
-
-[node name="Box002" type="MeshInstance3D" parent="shelfMarker4"]
-transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 0.55, 0, 0)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
 
 [node name="Box003" type="MeshInstance3D" parent="shelfMarker4"]
 transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 1.1, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_8yfkx")
 skeleton = NodePath("")
 
 [node name="Box004" type="MeshInstance3D" parent="shelfMarker4"]
 transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 1.65, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_8yfkx")
 skeleton = NodePath("")
 
 [node name="Box005" type="MeshInstance3D" parent="shelfMarker4"]
 transform = Transform3D(8.086383, 0, 0, 0, 0, 1, 0, -1, 0, 2.2, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_8yfkx")
 skeleton = NodePath("")
 
 [node name="Box006" type="MeshInstance3D" parent="shelfMarker4"]
 transform = Transform3D(-3.534671e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 8.086384, 4.371139e-08, 1.9106855e-15, 2.6, 0, 0.39981532)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
-[node name="Box007" type="MeshInstance3D" parent="shelfMarker4"]
-transform = Transform3D(-3.534671e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 8.086384, 4.371139e-08, 1.9106855e-15, 2.6, 0, 0.9496834)
+visible = false
 mesh = SubResource("ArrayMesh_8yfkx")
 skeleton = NodePath("")
 
 [node name="Freezer" parent="." instance=ExtResource("14_4okcq")]
-transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, 2.6462817, 0, 10.583229)
+transform = Transform3D(5.25, 0, 0, 0, 5.25, 0, 0, 0, 5.25, 2.9894176, 0, 7.0497837)
+visible = false
 
 [node name="Box006" parent="Freezer" index="0"]
 transform = Transform3D(0.025298247, 0, 0, 0, 0.007398817, 0, 0, 0, 0.010911255, -0.2, 0.04, -0.155)
@@ -775,42 +945,22 @@ transform = Transform3D(0.025298247, 0, 0, 0, 0.0073988177, 0, 0, 0, 0.010911255
 mesh = SubResource("ArrayMesh_74hua")
 skeleton = NodePath("")
 
-[node name="Box009" type="MeshInstance3D" parent="Freezer"]
-transform = Transform3D(-0.025298247, 0, 1.9155313e-07, 0, 0.0073988177, 0, -4.4412477e-07, 0, -0.010911256, -0.9164643, 0.04, 0.05471182)
-mesh = SubResource("ArrayMesh_74hua")
-skeleton = NodePath("")
-
-[node name="Box010" type="MeshInstance3D" parent="Freezer"]
-transform = Transform3D(-0.025298249, 0, 1.9155313e-07, 0, 0.0073988177, 0, -4.4412477e-07, 0, -0.010911256, -0.3164642, 0.04, 0.054722548)
-mesh = SubResource("ArrayMesh_74hua")
-skeleton = NodePath("")
-
-[node name="Box011" type="MeshInstance3D" parent="Freezer"]
-transform = Transform3D(-0.025298249, 0, 1.9155313e-07, 0, 0.0073988177, 0, -4.4412477e-07, 0, -0.010911256, 0.27525485, 0.04, 0.054733038)
-mesh = SubResource("ArrayMesh_74hua")
-skeleton = NodePath("")
-
 [node name="Door" parent="." instance=ExtResource("15_8yfkx")]
-transform = Transform3D(-3.278354e-07, 0, 7.5, 0, 7.5, 0, -7.5, 0, -3.278354e-07, -15.646901, -0.09027366, 6.7827935)
+transform = Transform3D(-3.278354e-07, 0, 7.5, 0, 7.5, 0, -7.5, 0, -3.278354e-07, -15.646901, -0.09027366, 2.693585)
 
 [node name="Glass" parent="." instance=ExtResource("16_x73q4")]
-transform = Transform3D(-3.496911e-07, 0, 8, 0, 8, 0, -8, 0, -3.496911e-07, -15.304949, -0.08505337, 4.4376144)
+transform = Transform3D(-3.496911e-07, 0, 8, 0, 8, 0, -8, 0, -3.496911e-07, -15.304949, -0.08505337, 0.3517363)
 
 [node name="Box009" parent="Glass" index="0"]
 transform = Transform3D(0.07, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, -0.07519722, 0.009400977, -0.17522836)
 
 [node name="Box010" type="MeshInstance3D" parent="Glass"]
-transform = Transform3D(0.07, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, 0.48399276, 0.009400977, -0.17522836)
+transform = Transform3D(0.06, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, 0.46578336, 0.009400977, -0.17522836)
 mesh = SubResource("ArrayMesh_mk7nq")
 skeleton = NodePath("")
 
 [node name="Box011" type="MeshInstance3D" parent="Glass"]
-transform = Transform3D(0.07, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, 1.0453098, 0.009400977, -0.17522836)
-mesh = SubResource("ArrayMesh_mk7nq")
-skeleton = NodePath("")
-
-[node name="Box012" type="MeshInstance3D" parent="Glass"]
-transform = Transform3D(0.07, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, 1.6044998, 0.009400977, -0.17522836)
+transform = Transform3D(0.06, 0, -2.220446e-16, 0, 0.09, 0, 6.661338e-16, 0, 0.025, 0.93003565, 0.009400977, -0.17522836)
 mesh = SubResource("ArrayMesh_mk7nq")
 skeleton = NodePath("")
 
@@ -828,116 +978,18 @@ bus = &"BGM"
 volume_db = -5.0
 bus = &"SFX"
 
-[node name="Box005" type="MeshInstance3D" parent="."]
-transform = Transform3D(45, 0, 0, 0, -2.2948478e-07, 5.25, 0, -5.25, -2.2948478e-07, -11.417309, -0.3703382, 11.346934)
-mesh = SubResource("ArrayMesh_8yfkx")
-skeleton = NodePath("")
-
-[node name="ProductSpawns" type="Node3D" parent="."]
-
-[node name="Spawn01" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn02" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn03" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn04" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn05" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn06" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn07" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn08" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="Spawn09" type="Marker3D" parent="ProductSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11622238, 1.8288746, 3.143393)
-
-[node name="CheeseSect" type="Node3D" parent="."]
-
-[node name="MilkYogurtSect" type="Node3D" parent="."]
-
-[node name="AllantikaSect" type="Node3D" parent="."]
-
-[node name="SnackSect" type="Node3D" parent="."]
-
-[node name="SodasSect" type="Node3D" parent="."]
-
-[node name="AlcoholSect" type="Node3D" parent="."]
-
-[node name="BeerSect" type="Node3D" parent="."]
-
-[node name="BreadSect" type="Node3D" parent="."]
-
-[node name="VegFruitSect" type="Node3D" parent="."]
-
-[node name="HygieneSect" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0758662, 0.20801163, -0.28334427)
-
-[node name="Shelf2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7993894, 4.7683716e-07, -3.7727313)
-mesh = ExtResource("19_q8ffd")
-
-[node name="Sprite3D" type="Sprite3D" parent="."]
-transform = Transform3D(-0.17507654, 0, 1.9923223, 0, 2, 0, -1.9923223, 0, -0.17507654, -20, 8.4, 18)
-texture = ExtResource("19_8bj48")
-
-[node name="CheeseSect2" parent="." instance=ExtResource("20_w6idw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4944687)
-
-[node name="Sprite3D2" type="Sprite3D" parent="."]
-transform = Transform3D(0.17431161, 0, 1.9923894, 0, 2, 0, -1.9923894, 0, 0.17431161, -20, 8.4, -20.2)
-flip_h = true
-texture = ExtResource("19_8bj48")
-
-[node name="CleanSect" parent="." instance=ExtResource("21_w6idw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5407653, 0, 3.6121607)
-
+[connection signal="body_entered" from="SafeZone" to="." method="_on_safe_zone_body_entered"]
+[connection signal="body_exited" from="SafeZone" to="." method="_on_safe_zone_body_exited"]
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Help" to="." method="_on_help_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/Return" to="." method="_on_return_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/VBoxContainer/ToMainMenu" to="." method="_on_to_main_menu_pressed"]
 [connection signal="pressed" from="CanvasLayer/HelpPanel/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 
-[editable path="StaticBody3D/Male_Casual"]
 [editable path="CanvasLayer/Options"]
 [editable path="CanvasLayer/HelpPanel"]
-[editable path="MeshInstance3D/InteractionArea"]
+[editable path="TestBody/Male_Casual"]
+[editable path="MeatGrinderBody/InteractionArea"]
 [editable path="shelfMarker1"]
-[editable path="shelfMarker2"]
 [editable path="shelfMarker4"]
 [editable path="Freezer"]
 [editable path="Glass"]
-[editable path="CheeseSect2"]
-[editable path="CheeseSect2/monster_can"]
-[editable path="CheeseSect2/monster_can/InteractionArea"]
-[editable path="CheeseSect2/happy_can"]
-[editable path="CheeseSect2/happy_can/InteractionArea"]
-[editable path="CheeseSect2/red_bull_can"]
-[editable path="CheeseSect2/red_bull_can/InteractionArea"]
-[editable path="CheeseSect2/sky_high_can"]
-[editable path="CheeseSect2/sky_high_can/InteractionArea"]
-[editable path="CheeseSect2/red_bull_can2"]
-[editable path="CheeseSect2/red_bull_can2/InteractionArea"]
-[editable path="CheeseSect2/sky_high_can2"]
-[editable path="CheeseSect2/sky_high_can2/InteractionArea"]
-[editable path="CheeseSect2/monster_can2"]
-[editable path="CheeseSect2/monster_can2/InteractionArea"]
-[editable path="CheeseSect2/happy_can2"]
-[editable path="CheeseSect2/happy_can2/InteractionArea"]
-[editable path="CheeseSect2/monster_can3"]
-[editable path="CheeseSect2/monster_can3/InteractionArea"]
-[editable path="CheeseSect2/sky_high_can3"]
-[editable path="CheeseSect2/sky_high_can3/InteractionArea"]
-[editable path="CheeseSect2/happy_can3"]
-[editable path="CheeseSect2/happy_can3/InteractionArea"]
-[editable path="CheeseSect2/red_bull_can3"]
-[editable path="CheeseSect2/red_bull_can3/InteractionArea"]

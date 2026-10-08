@@ -5,6 +5,7 @@ extends Node3D
 var playlist: Array[AudioStream] = []
 var current_track :int = 0
 
+var time_paused :bool = false
 
 @onready var player = $Player
 @onready var countdown_label: Label = $CanvasLayer/CountdownLabel
@@ -13,12 +14,21 @@ var current_track :int = 0
 #@onready var items_container: Label = $CanvasLayer/ShoppingListPanel/VBoxContainer/ItemsContainer
 @onready var items_container: VBoxContainer = $CanvasLayer/ShoppingListPanel/VBoxContainer/ItemsContainer
 
+@export_category("Shelf Spawning")
+@export var shelf_scenes: Array[PackedScene]
+@export var freezer_scenes: Array[PackedScene]
+
+@onready var shelf_spawn_points = $ShelfSpawnPoints.get_children()
+@onready var freezer_spawn_points = $FreezerSpawnPoints.get_children()
 
 var run_time :float = 0.0
 var timer_running :bool = false
 
 
-func _ready() -> void:	
+func _ready() -> void:
+	spawn_shelves()
+	spawn_freezers()
+	
 	update_shopping_list_ui()
 	
 	player.movement_locked = true
@@ -35,7 +45,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if timer_running:
+	if timer_running and not time_paused:
 		run_time += delta
 		update_time_label()
 
@@ -82,6 +92,30 @@ func _on_music_finished() -> void:
 	play_next_song()
 
 
+func spawn_shelves() -> void:
+	var available_shelves = shelf_scenes.duplicate()
+	available_shelves.shuffle()
+
+	for i in range(min(shelf_spawn_points.size(), available_shelves.size())):
+		var shelf = available_shelves[i].instantiate()
+		var spawn: Marker3D = shelf_spawn_points[i]
+
+		spawn.add_child(shelf)
+		shelf.transform = Transform3D.IDENTITY
+
+
+func spawn_freezers() -> void:
+	var available_freezers = freezer_scenes.duplicate()
+	available_freezers.shuffle()
+
+	for i in range(min(freezer_spawn_points.size(), available_freezers.size())):
+		var freezer = available_freezers[i].instantiate()
+		var spawn: Marker3D = freezer_spawn_points[i]
+
+		spawn.add_child(freezer)
+		freezer.transform = Transform3D.IDENTITY
+
+
 func start_countdown() -> void:
 	countdown_label.show()
 
@@ -126,6 +160,8 @@ func update_shopping_list_ui() -> void:
 		if item_name in ["Sky High", "White Bull", "Angel Wings", "Happy Faces"]:
 			label.text += "\n-(energy drink)"
 		
+		if item_name in ["緑色のクソ", "Sweet Lobotomy", "Laughing Stock", "AΣXHMO"]:
+			label.text += "\n-(snack)"
 		
 		label.text += "\n"
 		items_container.add_child(label)
@@ -200,3 +236,15 @@ func _on_to_main_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 	return
+
+
+func _on_safe_zone_body_entered(body: Node3D) -> void:
+	if body == player:
+		time_paused = true
+		player.health_regen_enabled = false
+
+
+func _on_safe_zone_body_exited(body: Node3D) -> void:
+	if body == player:
+		time_paused = false
+		player.health_regen_enabled = true
