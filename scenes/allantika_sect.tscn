@@ -169,7 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.18, 0.01)
 shape = SubResource("BoxShape3D_cnk5u")
 
 [node name="Pizza3" parent="." instance=ExtResource("1_yccwp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60045445, 0.51, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6570452, 0.51, -0.3)
 script = ExtResource("2_cnk5u")
 item_name = "Frozen Pizza"
 price = 9.6
@@ -282,6 +282,23 @@ target = NodePath("..")
 [node name="CollisionShape3D" parent="sausage6/InteractionArea" index="0"]
 shape = SubResource("BoxShape3D_o5xnx")
 
+[node name="Pizza5" parent="." instance=ExtResource("1_yccwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26745287, 0.51, -0.3)
+script = ExtResource("2_cnk5u")
+item_name = "Frozen Pizza"
+price = 9.6
+
+[node name="Object_268" parent="Pizza5" index="0"]
+transform = Transform3D(-0.034, 1.3287401e-09, -4.9589257e-09, 0, 0.03284148, 0.008799848, 5.133858e-09, 0.008799848, -0.03284148, 0, 0, 0)
+
+[node name="InteractionArea" parent="Pizza5" node_paths=PackedStringArray("target") instance=ExtResource("2_jxqqi")]
+interaction_text = "Frozen Pizza"
+target = NodePath("..")
+
+[node name="CollisionShape3D" parent="Pizza5/InteractionArea" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.18, 0.01)
+shape = SubResource("BoxShape3D_cnk5u")
+
 [editable path="Pizza"]
 [editable path="Pizza/InteractionArea"]
 [editable path="sausage"]
@@ -302,3 +319,5 @@ shape = SubResource("BoxShape3D_o5xnx")
 [editable path="sausage5/InteractionArea"]
 [editable path="sausage6"]
 [editable path="sausage6/InteractionArea"]
+[editable path="Pizza5"]
+[editable path="Pizza5/InteractionArea"]

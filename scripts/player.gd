@@ -1,10 +1,15 @@
 extends CharacterBody3D
 
+var ui_locked :bool = false
+
+var wordle_was_open :bool= false
+@onready var wordle_panel: PanelContainer = $"../CanvasLayer/WordleWindow"
+
 var health_regen_enabled :bool = true
 
 @export_category("Movement")
-@export var walk_speed := 2.5
-@export var run_speed := 4.0
+@export var walk_speed := 1.75
+@export var run_speed := 3.75
 @export var time_to_run := 1.5
 @export var acceleration := 10.0
 @export var deceleration := 12.0
@@ -77,6 +82,11 @@ func _unhandled_input(event):
 		)
 
 	if event.is_action_pressed("ui_cancel"):
+		wordle_was_open = wordle_panel.visible
+
+		if wordle_was_open:
+			wordle_panel.hide()
+		
 		get_tree().paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		$"../CanvasLayer/Options".show()
@@ -198,6 +208,9 @@ func update_interaction() -> void:
 
 
 func handle_interaction_pressed() -> void:
+	if ui_locked:
+		return
+	
 	if not interaction_ray.is_colliding():
 		print("Ray hit nothing")
 		return

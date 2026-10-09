@@ -27,15 +27,19 @@ var selected_menu_item: Area3D
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	generate_shopping_list()
 	
 	var menu_items = get_tree().get_nodes_in_group("menu_items")
-	print(menu_items)
+	#print(menu_items)
 	
 	for item in menu_items:
 		#item.item_hovered.connect(_on_item_hovered)
 		#item.item_unhovered.connect(_on_item_unhovered)
 		item.item_clicked.connect(_on_item_clicked)
+	
+	GameState.wordle_uses_remaining = 3
+	GameState.product_discounts.clear()
 
 
 func generate_shopping_list():
@@ -57,11 +61,11 @@ func generate_shopping_list():
 		
 		$ShoppingList/Model/ShoppingList.text += str(item["name"]) + "χ" + str(quantity) + "\n"
 
-	print(shopping_list)
-	print("Products total price = ", budget)
-	budget *= randi_range(12, 17) / 10.0
+	#print(shopping_list)
+	#print("Products total price = ", budget)
+	budget *= randi_range(11, 13) / 10.0
 	GameState.money = budget
-	print("Budget = ", budget)
+	#print("Budget = ", budget)
 	$CashLabel2.text = "ω%.2f" % budget
 	
 	GameState.shopping_list = shopping_list.duplicate(true)

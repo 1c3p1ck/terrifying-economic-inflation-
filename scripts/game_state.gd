@@ -5,6 +5,11 @@ var money :float = 0.0
 var shopping_list := {}
 var collected_items := {}
 var cart := {}
+var has_room_key :bool = false
+
+var wordle_uses_remaining :int = 3
+# item_name : price multiplier
+var product_discounts := {}
 
 var item_data = {
 	"Sky High": 2.40,

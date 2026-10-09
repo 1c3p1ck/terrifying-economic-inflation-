@@ -1,6 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://djwagd8l03163"]
+[gd_scene load_steps=14 format=3 uid="uid://djwagd8l03163"]
 
 [ext_resource type="FontFile" uid="uid://dd0hyxrxwif36" path="res://assets/Fredoka-Light.ttf" id="1_h2jmy"]
+[ext_resource type="Texture2D" uid="uid://b4v7seeothjf7" path="res://assets/textures/pic1.jpg" id="2_0phst"]
+[ext_resource type="Texture2D" uid="uid://bo3xnriqf1pbs" path="res://assets/textures/pic2.jpg" id="3_qdojy"]
+[ext_resource type="Texture2D" uid="uid://brwc557vmqydp" path="res://assets/textures/pic3.jpg" id="4_qqh8e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh8e"]
 content_margin_left = 8.0
@@ -114,15 +117,23 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_h2jmy")
 bbcode_enabled = true
 text = "HOW TO PLAY
 
-Your goal is to complete your shopping list..."
+WASD - Move
+Mouse - Look
+E/Enter - Interact
+Esc - Pause
+
+Your goal is to complete your shopping list.
+Find products and press [E] or [Enter] to pick them up."
 fit_content = true
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+texture = ExtResource("2_0phst")
 expand_mode = 3
 stretch_mode = 5
 
@@ -130,13 +141,14 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-text = "Prices increase over time.
-Move quickly and choose carefully."
+theme_override_fonts/normal_font = ExtResource("1_h2jmy")
+text = "If you run out of money  you can sacrifice health for cash at the meat grinder. Your health regenerates over time, but low health makes you move slower."
 fit_content = true
 
 [node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+texture = ExtResource("3_qdojy")
 expand_mode = 3
 stretch_mode = 5
 
@@ -144,10 +156,19 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-text = "If you run out of money...
-You can sacrifice health for cash.
-"
+theme_override_fonts/normal_font = ExtResource("1_h2jmy")
+text = "Rumor has it there’s a way to lower prices somewhere in the store..."
 fit_content = true
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("4_qqh8e")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2

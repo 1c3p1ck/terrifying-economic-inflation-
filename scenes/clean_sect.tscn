@@ -1,9 +1,11 @@
-[gd_scene load_steps=14 format=4 uid="uid://b8iaa2ba3euhf"]
+[gd_scene load_steps=17 format=4 uid="uid://b8iaa2ba3euhf"]
 
 [ext_resource type="PackedScene" uid="uid://b75knptyw7lia" path="res://assets/models/cleaning_product_1.glb" id="2_kfi7q"]
 [ext_resource type="PackedScene" uid="uid://dkxaaqiopvp8e" path="res://assets/models/cleaning_product_2.glb" id="3_nmqyw"]
 [ext_resource type="PackedScene" uid="uid://ccmggck2agbh6" path="res://assets/models/cleaning_product_4.glb" id="5_apb1u"]
+[ext_resource type="Script" uid="uid://d0xqv5n3t654p" path="res://scripts/room_key.gd" id="5_nft2s"]
 [ext_resource type="PackedScene" uid="uid://81u7uut43136" path="res://assets/models/toilet_paper.glb" id="5_sjn07"]
+[ext_resource type="PackedScene" uid="uid://b8pgb8euda2ns" path="res://scenes/interaction_area.tscn" id="6_nft2s"]
 [ext_resource type="Texture2D" uid="uid://csbhe0aili8xp" path="res://assets/textures/key.jpg" id="6_sjn07"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7eeu4"]
@@ -85,6 +87,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_li0ce")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_sjn07"]
+radius = 0.18
+
 [node name="CleanSect" type="Node3D"]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
@@ -147,10 +152,22 @@ transform = Transform3D(0.09386316, 0, 0.034492142, 0, 0.1, 0, -0.034492142, 0, 
 [node name="toilet_paper5" parent="." instance=ExtResource("5_sjn07")]
 transform = Transform3D(-0.09187568, 0, -0.039482407, 0, 0.1, 0, 0.039482407, 0, -0.09187568, -1.1612747, 1.78, -0.4416209)
 
-[node name="Key" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.09137442, 0, 0.040629018, 0, 0.1, 0, -0.040629018, 0, 0.09137442, -0.717045, 0.5600093, -0.60153234)
+[node name="RoomKey" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.717045, 0.5600093, -0.60153234)
+script = ExtResource("5_nft2s")
+
+[node name="Key" type="MeshInstance3D" parent="RoomKey"]
+transform = Transform3D(0.09137442, 0, 0.040629018, 0, 0.1, 0, -0.040629018, 0, 0.09137442, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_nft2s")
 mesh = SubResource("ArrayMesh_t4kib")
+skeleton = NodePath("../..")
+
+[node name="InteractionArea" parent="RoomKey" node_paths=PackedStringArray("target") instance=ExtResource("6_nft2s")]
+interaction_text = "Key"
+target = NodePath("..")
+
+[node name="CollisionShape3D" parent="RoomKey/InteractionArea" index="0"]
+shape = SubResource("SphereShape3D_sjn07")
 
 [editable path="cleaning_product_1"]
 [editable path="cleaning_product_2"]
@@ -158,3 +175,4 @@ mesh = SubResource("ArrayMesh_t4kib")
 [editable path="cleaning_product_5"]
 [editable path="cleaning_product_6"]
 [editable path="cleaning_product_7"]
+[editable path="RoomKey/InteractionArea"]

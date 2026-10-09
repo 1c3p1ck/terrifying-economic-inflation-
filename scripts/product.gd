@@ -17,4 +17,11 @@ func get_current_price() -> float:
 	var base_price: float = GameState.item_data[item_name]
 	var market = get_tree().current_scene
 
-	return base_price + (market.run_time * base_price/20)
+	var price :float = base_price + (market.run_time * base_price / 50.0)
+
+	var discount_multiplier: float = GameState.product_discounts.get(
+		item_name,
+		1.0
+	)
+
+	return price * discount_multiplier

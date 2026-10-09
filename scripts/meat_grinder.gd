@@ -8,8 +8,28 @@ var current_player = null
 const GRINDER_ON = preload("res://assets/sounds/electric-meat-grinder-ON.wav")
 const GRINDER_OFF = preload("res://assets/sounds/electric-meat-grinder-OFF.wav")
 
+@export_category("Voice Lines")
+@export var idle_voice_lines: Array[AudioStream]
+@export var grinding_voice_lines: Array[AudioStream]
+
+@export var idle_voice_min_delay :float = 5.0
+@export var idle_voice_max_delay :float = 15.0
+
+@export var grinding_voice_min_delay :float = 2.5
+@export var grinding_voice_max_delay :float = 6.0
+
+#@onready var voice_player: AudioStreamPlayer3D = $VoicePlayer
+@onready var voice_player: AudioStreamPlayer3D = $"../GrnderVoice"
+
+var voice_timer :float = 0.0
+
+
+func _ready() -> void:
+	reset_voice_timer()
 
 func _process(delta: float) -> void:
+	handle_voice_lines(delta)
+	
 	if not is_grinding:
 		return
 
@@ -23,7 +43,7 @@ func _process(delta: float) -> void:
 		return
 	
 	# Eventually:
-	current_player.add_money(7.5 * delta)
+	current_player.add_money(5.0 * delta)
 
 
 func start_grinder(player) -> void:
@@ -34,6 +54,8 @@ func start_grinder(player) -> void:
 	current_player = player
 
 	player.movement_locked = true
+	
+	reset_voice_timer()
 	
 	grinder_sound.stop()
 	grinder_sound.stream = GRINDER_ON
@@ -75,3 +97,44 @@ func stop_grinder(player) -> void:
 #func start_grinder(player) -> void:
 	#print("grinding!")
 	#player.take_damage(10.0)
+
+
+func reset_voice_timer() -> void:
+	if is_grinding:
+		voice_timer = randf_range(
+			grinding_voice_min_delay,
+			grinding_voice_max_delay
+		)
+	else:
+		voice_timer = randf_range(
+			idle_voice_min_delay,
+			idle_voice_max_delay
+		)
+
+
+func handle_voice_lines(delta: float) -> void:
+	voice_timer -= delta
+
+	if voice_timer > 0.0:
+		return
+
+	play_random_voice_line()
+	reset_voice_timer()
+
+
+func play_random_voice_line() -> void:
+	var lines: Array[AudioStream]
+
+	if is_grinding:
+		lines = grinding_voice_lines
+	else:
+		lines = idle_voice_lines
+
+	if lines.is_empty():
+		return
+
+	if voice_player.playing:
+		return
+
+	voice_player.stream = lines.pick_random()
+	voice_player.play()
