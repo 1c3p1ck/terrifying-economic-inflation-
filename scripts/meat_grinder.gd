@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		return
 	
 	# Eventually:
-	current_player.add_money(5.0 * delta)
+	current_player.add_money(3.0 * delta)
 
 
 func start_grinder(player) -> void:

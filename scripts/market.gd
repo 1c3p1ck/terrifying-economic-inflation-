@@ -6,7 +6,7 @@ var playlist: Array[AudioStream] = [
 	preload("res://assets/music/Marron Fields Production - After_Eleven_Asphalt.ogg"),
 	preload("res://assets/music/Marron Fields Production - Umbrella_Walts.ogg"),
 	preload("res://assets/music/table_1 - ハレ.ogg"),
-	preload("res://assets/music/table_1 - ハレ.ogg"),
+	preload("res://assets/music/Sound Of Incense - BGM_-_159_-_Air_Conditioner.ogg"),
 	preload("res://assets/music/Tinymemory - Hotel_Pxx.ogg")]
 
 var current_track :int = 0
@@ -298,11 +298,11 @@ func apply_wordle_discount() -> void:
 	for i in range(amount):
 		var item_name := possible_items[i]
 		name_for_message += item_name + ", "
-		GameState.product_discounts[item_name] = 0.8
+		GameState.product_discounts[item_name] = 0.5
 
 		#print(item_name, " is now 20% off!")
 	
-	display_message(name_for_message + "are now 20% off!", 5.5)
+	display_message(name_for_message + "are now 50% off!", 5.5)
 
 
 func display_message(text: String, duration: float = 3.0) -> void:
