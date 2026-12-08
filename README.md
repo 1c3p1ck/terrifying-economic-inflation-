@@ -1,5 +1,10 @@
 # Terrifying Economic Inflation
 
+<p align="center">
+  <img src="screenshots/7gYoE_.jpg" width="49%">
+  <img src="screenshots/2oytAp.jpg" width="49%">
+</p>
+
 A first-person horror-comedy game developed solo in 5 days for a Halloween game jam.
 
 Complete your shopping list before inflation takes over! Manage your budget, explore the supermarket and find unconventional ways to afford your groceries.
